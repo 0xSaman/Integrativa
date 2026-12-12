@@ -77,3 +77,13 @@ export async function deleteNote(formData: FormData) {
   await supabase.from('notes').delete().eq('id', String(formData.get('note_id')))
   revalidatePath('/admin', 'layout')
 }
+
+export async function markHealthReviewed(formData: FormData) {
+  const { supabase } = await requireAdmin()
+  await supabase
+    .from('health_entries')
+    .update({ reviewed_at: new Date().toISOString() })
+    .eq('patient_id', String(formData.get('patient_id')))
+    .is('reviewed_at', null)
+  revalidatePath('/admin', 'layout')
+}

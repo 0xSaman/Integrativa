@@ -11,16 +11,17 @@ Portal de Medicina Integrativa e Canabinoide: site público, cadastro de pacient
 | Site público | `/`, `/medicina-integrativa`, `/fitoterapia`, `/cannabis-medicinal`, `/jejum`, `/privacidade` | Hero, 4 pilares, frases, jornada, FAQ, WhatsApp flutuante, SEO (schema Physician) |
 | Cadastro / login | `/cadastro`, `/entrar` | Conta com e-mail e senha, consentimento LGPD, recuperação de senha |
 | Área do paciente | `/paciente`, `/paciente/ficha` | Ficha de saúde (anamnese), solicitar consulta, etapa do tratamento, orientações da médica, diário de bem-estar com gráfico |
+| Entrevista com IA | `/paciente/entrevista` | Chat com Claude que monta a ficha de saúde; paciente volta quando quiser para acrescentar; cada mudança vira entrada no histórico |
 | Painel da médica | `/admin`, `/admin/agenda`, `/admin/pacientes/[id]` | Indicadores, solicitações (confirmar horário), agenda, pacientes por etapa, evolução clínica (privada/compartilhada), diário do paciente |
 
 ## Colocar no ar
 
 1. **Supabase** → crie o projeto (região *South America – São Paulo*).
-   - SQL Editor → cole e rode `supabase/migrations/0001_init.sql`.
+   - SQL Editor → rode, em ordem, os arquivos de `supabase/migrations/`.
    - Authentication → URL Configuration: *Site URL* = domínio final; *Redirect URLs* = `https://SEU-DOMINIO/auth/callback` (e `http://localhost:3000/auth/callback` para testes).
    - Authentication → Email templates: traduza para português (opcional).
 2. **Vercel** → importe o repositório e defina as variáveis de `.env.example`:
-   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`.
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` e, para a entrevista com IA, `ANTHROPIC_API_KEY` (marcar como *Sensitive*).
 3. **Conta da doutora / equipe (sem e-mail)** → Supabase → Authentication → Users → *Add user → Create new user* com
    `usuario@integrativa.local` e *Auto confirm user* marcado. No login do site basta digitar `usuario` e a senha.
    Depois, no SQL Editor:

@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import { CalendarDays, ClipboardList, Users, UserPlus } from 'lucide-react'
+import { AlertTriangle, CalendarDays, ClipboardList, MessagesSquare, Users, UserPlus } from 'lucide-react'
 import { getSessionProfile } from '@/lib/supabase/server'
 import { ScheduleForm, StatusButtons } from '@/components/admin/ScheduleForm'
-import { STAGES, type Appointment, type Profile } from '@/lib/types'
+import { STAGES, type Appointment, type HealthEntry, type Profile } from '@/lib/types'
 import { fmtDate, fmtDateTime, waLink } from '@/lib/format'
 
 export default async function AdminHome() {
@@ -10,7 +10,7 @@ export default async function AdminHome() {
   const now = new Date()
   const in7 = new Date(now.getTime() + 7 * 864e5)
 
-  const [{ data: patients }, { data: requests }, { data: upcoming }] = await Promise.all([
+  const [{ data: patients }, { data: requests }, { data: upcoming }, { data: healthNew }] = await Promise.all([
     supabase.from('profiles').select('id, full_name, stage, created_at, main_complaint, interests').eq('role', 'patient').order('created_at', { ascending: false }),
     supabase.from('appointments').select('*, profiles(full_name, phone)').eq('status', 'solicitada').order('created_at'),
     supabase
@@ -20,7 +20,15 @@ export default async function AdminHome() {
       .gte('scheduled_at', new Date(now.getTime() - 3 * 3600e3).toISOString())
       .order('scheduled_at')
       .limit(15),
+    supabase
+      .from('health_entries')
+      .select('*, profiles(full_name)')
+      .is('reviewed_at', null)
+      .order('flag', { ascending: false })
+      .order('created_at', { ascending: false })
+      .limit(10),
   ])
+  const updates = (healthNew ?? []) as HealthEntry[]
   const list = (patients ?? []) as Pick<Profile, 'id' | 'full_name' | 'stage' | 'created_at' | 'main_complaint' | 'interests'>[]
   const reqs = (requests ?? []) as Appointment[]
   const next = (upcoming ?? []) as Appointment[]
@@ -52,6 +60,28 @@ export default async function AdminHome() {
           </div>
         ))}
       </div>
+
+      {updates.length > 0 && (
+        <section className="card border-terra-300 bg-white">
+          <h2 className="flex items-center gap-2 text-xl text-salvia-900">
+            <MessagesSquare className="h-5 w-5 text-terra-500" /> Novidades no histórico de saúde
+          </h2>
+          <ul className="mt-3 divide-y divide-areia">
+            {updates.map((u) => (
+              <li key={u.id} className="py-2.5">
+                <Link href={`/admin/pacientes/${u.patient_id}`} className="flex items-start gap-3 hover:underline">
+                  {u.flag ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" /> : <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-terra-500" />}
+                  <span className="text-sm">
+                    <strong className="text-salvia-900">{u.profiles?.full_name}</strong>{' '}
+                    <span className="text-salvia-900/70">{u.summary}</span>
+                    <span className="ml-2 text-xs text-salvia-900/40">{fmtDate(u.created_at)}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card bg-white">

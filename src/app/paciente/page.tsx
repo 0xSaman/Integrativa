@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { CalendarDays, MessageCircle, NotebookPen } from 'lucide-react'
 import { getSessionProfile } from '@/lib/supabase/server'
-import { AnamneseForm } from '@/components/AnamneseForm'
+import { HealthCta } from '@/components/HealthCta'
 import { StageTrack } from '@/components/StageTrack'
 import { WellbeingChart } from '@/components/Sparkline'
 import { APPOINTMENT_STATUS, type Appointment, type Checkin, type Note } from '@/lib/types'
@@ -11,7 +11,7 @@ import { quotes, whatsappLink } from '@/lib/site'
 import { requestAppointment, saveCheckin } from './actions'
 
 const OK: Record<string, string> = {
-  ficha: 'Ficha de saúde salva. Obrigada!',
+  ficha: 'Ficha de saúde salva e registrada no seu histórico. Obrigada!',
   consulta: 'Solicitação enviada! Você receberá a confirmação do horário pelo WhatsApp.',
   diario: 'Registro do diário salvo.',
   senha: 'Senha atualizada.',
@@ -22,10 +22,11 @@ export default async function PacienteHome({ searchParams }: { searchParams: Pro
   const { supabase, user, profile } = await getSessionProfile()
   if (!user || !profile) redirect('/entrar')
 
-  const [{ data: appts }, { data: notes }, { data: checkins }] = await Promise.all([
+  const [{ data: appts }, { data: notes }, { data: checkins }, { data: lastHealth }] = await Promise.all([
     supabase.from('appointments').select('*').eq('patient_id', user.id).order('created_at', { ascending: false }),
     supabase.from('notes').select('*').eq('patient_id', user.id).eq('visibility', 'shared').order('created_at', { ascending: false }),
     supabase.from('checkins').select('*').eq('patient_id', user.id).order('day', { ascending: false }).limit(60),
+    supabase.from('health_entries').select('created_at').eq('patient_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle(),
   ])
   const appointments = (appts ?? []) as Appointment[]
   const sharedNotes = (notes ?? []) as Note[]
@@ -87,13 +88,7 @@ export default async function PacienteHome({ searchParams }: { searchParams: Pro
             </form>
           )}
         </section>
-        {requested && needsAnamnese && (
-          <section className="card bg-white">
-            <h2 className="text-2xl text-salvia-900">Enquanto isso: sua ficha de saúde</h2>
-            <p className="mb-6 mt-1 text-sm text-salvia-900/70">Opcional, mas deixa sua primeira consulta muito mais produtiva.</p>
-            <AnamneseForm profile={profile} />
-          </section>
-        )}
+        <HealthCta firstTime={needsAnamnese} />
       </div>
     )
   }
@@ -113,13 +108,7 @@ export default async function PacienteHome({ searchParams }: { searchParams: Pro
         </div>
       </section>
 
-      {needsAnamnese && (
-        <section className="card border-terra-300 bg-white">
-          <h2 className="text-2xl text-salvia-900">Primeiro passo: sua ficha de saúde</h2>
-          <p className="mb-6 mt-1 text-sm text-salvia-900/70">Leva cerca de 5 minutos e torna sua primeira consulta muito mais produtiva.</p>
-          <AnamneseForm profile={profile} />
-        </section>
-      )}
+      <HealthCta firstTime={needsAnamnese} lastUpdate={lastHealth?.created_at ?? null} />
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* CONSULTAS */}
@@ -242,11 +231,6 @@ export default async function PacienteHome({ searchParams }: { searchParams: Pro
         </div>
       </section>
 
-      {!needsAnamnese && (
-        <p className="text-center text-sm text-salvia-900/60">
-          Precisa atualizar algo? <Link href="/paciente/ficha" className="text-terra-700 underline">Editar ficha de saúde</Link>
-        </p>
-      )}
     </div>
   )
 }

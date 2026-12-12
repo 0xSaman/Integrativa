@@ -5,18 +5,21 @@ import { getSessionProfile } from '@/lib/supabase/server'
 import { WellbeingChart } from '@/components/Sparkline'
 import { StageTrack } from '@/components/StageTrack'
 import { ScheduleForm, StatusButtons } from '@/components/admin/ScheduleForm'
-import { APPOINTMENT_STATUS, INTERESTS, STAGES, type Appointment, type Checkin, type Note, type Profile } from '@/lib/types'
+import { APPOINTMENT_STATUS, INTERESTS, STAGES, type Appointment, type Checkin, type HealthEntry, type InterviewMessage, type Note, type Profile } from '@/lib/types'
+import { HealthRecordView, HealthTimeline, InterviewTranscript } from '@/components/admin/HealthHistory'
 import { age, fmtDate, fmtDateTime, waLink } from '@/lib/format'
 import { addNote, createAppointment, deleteNote, setStage } from '../../actions'
 
 export default async function PacienteDetalhe({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const { supabase } = await getSessionProfile()
-  const [{ data: p }, { data: appts }, { data: notes }, { data: checkins }] = await Promise.all([
+  const [{ data: p }, { data: appts }, { data: notes }, { data: checkins }, { data: entries }, { data: transcript }] = await Promise.all([
     supabase.from('profiles').select('*').eq('id', id).single(),
     supabase.from('appointments').select('*').eq('patient_id', id).order('created_at', { ascending: false }),
     supabase.from('notes').select('*').eq('patient_id', id).order('created_at', { ascending: false }),
     supabase.from('checkins').select('*').eq('patient_id', id).order('day', { ascending: false }).limit(90),
+    supabase.from('health_entries').select('*').eq('patient_id', id).order('created_at', { ascending: false }).limit(100),
+    supabase.from('interview_messages').select('*').eq('patient_id', id).order('created_at').limit(500),
   ])
   if (!p) notFound()
   const patient = p as Profile
@@ -25,13 +28,6 @@ export default async function PacienteDetalhe({ params }: { params: Promise<{ id
   const diary = (checkins ?? []) as Checkin[]
   const wa = waLink(patient.phone)
   const a = age(patient.birth_date)
-
-  const field = (label: string, value: string | null) => (
-    <div>
-      <dt className="text-xs font-semibold uppercase tracking-wide text-salvia-700">{label}</dt>
-      <dd className="mt-1 whitespace-pre-line text-sm text-salvia-900">{value || <span className="text-salvia-900/40">Não informado</span>}</dd>
-    </div>
-  )
 
   return (
     <div className="space-y-6">
@@ -59,28 +55,19 @@ export default async function PacienteDetalhe({ params }: { params: Promise<{ id
             </form>
           </div>
         </div>
+        {(patient.interests ?? []).length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1">
+            {patient.interests!.map((i) => <span key={i} className="chip bg-areia text-salvia-900">{INTERESTS.find((x) => x.value === i)?.label ?? i}</span>)}
+          </div>
+        )}
         <div className="mt-6"><StageTrack stage={patient.stage} /></div>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-        <section className="card bg-white">
-          <h2 className="text-xl text-salvia-900">Ficha de saúde (anamnese)</h2>
-          <dl className="mt-4 space-y-4">
-            {field('Queixa principal', patient.main_complaint)}
-            {field('Histórico de saúde', patient.health_history)}
-            {field('Medicamentos e suplementos', patient.medications)}
-            {field('Alergias', patient.allergies)}
-            {field('Objetivos', patient.goals)}
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-salvia-700">Interesses</dt>
-              <dd className="mt-1 flex flex-wrap gap-1">
-                {(patient.interests ?? []).length
-                  ? patient.interests!.map((i) => <span key={i} className="chip bg-areia text-salvia-900">{INTERESTS.find((x) => x.value === i)?.label ?? i}</span>)
-                  : <span className="text-sm text-salvia-900/40">Não informado</span>}
-              </dd>
-            </div>
-          </dl>
-        </section>
+        <div className="space-y-6">
+          <HealthTimeline patientId={patient.id} entries={(entries ?? []) as HealthEntry[]} />
+          <HealthRecordView patient={patient} />
+        </div>
 
         <section className="card bg-white">
           <h2 className="text-xl text-salvia-900">Evolução clínica</h2>
@@ -115,6 +102,8 @@ export default async function PacienteDetalhe({ params }: { params: Promise<{ id
           </ul>
         </section>
       </div>
+
+      <InterviewTranscript messages={(transcript ?? []) as InterviewMessage[]} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card bg-white">

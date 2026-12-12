@@ -18,6 +18,8 @@ export default function Privacidade() {
           </p>
           <h2 className="text-2xl text-salvia-900">Quem acessa seus dados</h2>
           <p>Somente você e a médica responsável ({site.name}, {site.crm}). Os dados ficam armazenados em banco de dados com criptografia em trânsito e regras de acesso por usuário.</p>
+          <h2 className="text-2xl text-salvia-900">Entrevista com inteligência artificial</h2>
+          <p>A entrevista de saúde opcional é conduzida por um assistente de IA (Claude, da Anthropic) que organiza suas respostas na ficha de saúde. O texto da conversa é enviado ao provedor apenas para gerar as respostas e não é usado para treinar modelos. A assistente não faz diagnóstico nem prescreve: toda conduta é definida pela médica. A conversa e a ficha ficam disponíveis para você e para a médica.</p>
           <h2 className="text-2xl text-salvia-900">Seus direitos</h2>
           <p>Você pode solicitar a qualquer momento acesso, correção, portabilidade ou exclusão dos seus dados, ressalvada a guarda obrigatória do prontuário médico prevista em norma do CFM.</p>
           <h2 className="text-2xl text-salvia-900">Contato</h2>

@@ -45,7 +45,29 @@ export type Profile = {
   interests: string[] | null
   stage: Stage
   consent_lgpd_at: string | null
+  health_record: import('./health').HealthRecord | null
+  ai_consent_at: string | null
   created_at: string
+}
+
+export type InterviewMessage = {
+  id: string
+  patient_id: string
+  role: 'user' | 'assistant'
+  content: string
+  created_at: string
+}
+
+export type HealthEntry = {
+  id: string
+  patient_id: string
+  source: 'ia' | 'paciente' | 'medica'
+  summary: string
+  changes: Record<string, string>
+  flag: boolean
+  reviewed_at: string | null
+  created_at: string
+  profiles?: { full_name: string } | null
 }
 
 export type Appointment = {
