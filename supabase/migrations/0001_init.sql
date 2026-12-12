@@ -109,6 +109,7 @@ create trigger on_auth_user_created
 create or replace function public.protect_profile_fields()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   if not public.is_admin() then
@@ -134,16 +135,16 @@ alter table public.checkins enable row level security;
 
 -- profiles
 create policy "perfil: ver o próprio ou admin" on public.profiles
-  for select using (id = auth.uid() or public.is_admin());
+  for select using (id = (select auth.uid()) or public.is_admin());
 create policy "perfil: editar o próprio ou admin" on public.profiles
-  for update using (id = auth.uid() or public.is_admin());
+  for update using (id = (select auth.uid()) or public.is_admin());
 
 -- appointments
 create policy "consulta: ver as próprias ou admin" on public.appointments
-  for select using (patient_id = auth.uid() or public.is_admin());
+  for select using (patient_id = (select auth.uid()) or public.is_admin());
 create policy "consulta: paciente solicita" on public.appointments
   for insert with check (
-    (patient_id = auth.uid() and status = 'solicitada' and scheduled_at is null)
+    (patient_id = (select auth.uid()) and status = 'solicitada' and scheduled_at is null)
     or public.is_admin()
   );
 create policy "consulta: admin altera" on public.appointments
@@ -155,13 +156,18 @@ create policy "consulta: admin exclui" on public.appointments
 create policy "evolução: admin total" on public.notes
   for all using (public.is_admin()) with check (public.is_admin());
 create policy "evolução: paciente vê compartilhadas" on public.notes
-  for select using (patient_id = auth.uid() and visibility = 'shared');
+  for select using (patient_id = (select auth.uid()) and visibility = 'shared');
 
 -- checkins
 create policy "diário: paciente gerencia o próprio" on public.checkins
-  for all using (patient_id = auth.uid()) with check (patient_id = auth.uid());
+  for all using (patient_id = (select auth.uid())) with check (patient_id = (select auth.uid()));
 create policy "diário: admin lê" on public.checkins
   for select using (public.is_admin());
+
+-- funções internas: sem execução direta pela API
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
 
 -- ============ DEPOIS DO PRIMEIRO CADASTRO DA DOUTORA ============
 -- update public.profiles set role = 'admin' where email = 'EMAIL-DA-DRA@exemplo.com';
