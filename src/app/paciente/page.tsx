@@ -34,6 +34,69 @@ export default async function PacienteHome({ searchParams }: { searchParams: Pro
   const firstName = profile.full_name.split(' ')[0] || 'paciente'
   const needsAnamnese = !profile.main_complaint
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+  // A área de acompanhamento é liberada após a consulta ser confirmada (ou se a médica avançar a etapa)
+  const unlocked =
+    profile.role === 'admin' ||
+    profile.stage !== 'novo' ||
+    appointments.some((a) => a.status === 'confirmada' || a.status === 'realizada')
+
+  if (!unlocked) {
+    const requested = appointments.find((a) => a.status === 'solicitada')
+    return (
+      <div className="mx-auto max-w-3xl space-y-6">
+        {ok && OK[ok] && <p className="rounded-2xl bg-salvia-100 px-4 py-3 text-sm text-salvia-900">{OK[ok]}</p>}
+        <section className="card bg-white">
+          <p className="eyebrow">{requested ? 'Solicitação recebida' : 'Agendamento'}</p>
+          <h1 className="mt-2 text-3xl text-salvia-900">
+            {requested ? `Obrigada, ${firstName}! Estamos confirmando seu horário.` : `Olá, ${firstName}! Vamos agendar sua consulta.`}
+          </h1>
+          {requested ? (
+            <div className="mt-4 space-y-3 text-salvia-900/80">
+              <p>
+                Você pediu uma consulta {requested.modality === 'online' ? 'online' : 'presencial'}
+                {requested.preferred_period ? ` no período: ${requested.preferred_period.toLowerCase()}` : ''}. A equipe entra em
+                contato pelo WhatsApp para confirmar. Assim que a consulta for confirmada, sua área de acompanhamento é liberada aqui.
+              </p>
+              <a href={whatsappLink('Olá! Fiz minha solicitação de consulta pelo site.')} target="_blank" rel="noopener" className="btn-ghost">
+                <MessageCircle className="h-4 w-4" /> Falar no WhatsApp
+              </a>
+            </div>
+          ) : (
+            <form action={requestAppointment} className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="label" htmlFor="modality">Modalidade</label>
+                <select id="modality" name="modality" className="input">
+                  <option value="online">Online (telemedicina)</option>
+                  <option value="presencial">Presencial</option>
+                </select>
+              </div>
+              <div>
+                <label className="label" htmlFor="preferred_period">Melhor período</label>
+                <select id="preferred_period" name="preferred_period" className="input">
+                  <option>Manhã</option>
+                  <option>Tarde</option>
+                  <option>Noite</option>
+                  <option>Qualquer horário</option>
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <label className="label" htmlFor="patient_message">O que te traz à consulta? (opcional)</label>
+                <textarea id="patient_message" name="patient_message" rows={3} className="input" />
+              </div>
+              <button className="btn-primary px-6 py-3 sm:col-span-2 sm:justify-self-start">Solicitar consulta</button>
+            </form>
+          )}
+        </section>
+        {requested && needsAnamnese && (
+          <section className="card bg-white">
+            <h2 className="text-2xl text-salvia-900">Enquanto isso: sua ficha de saúde</h2>
+            <p className="mb-6 mt-1 text-sm text-salvia-900/70">Opcional, mas deixa sua primeira consulta muito mais produtiva.</p>
+            <AnamneseForm profile={profile} />
+          </section>
+        )}
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-6">

@@ -17,15 +17,13 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/entrar" className="btn-ghost hidden whitespace-nowrap sm:inline-flex">Área do paciente</Link>
-          <Link href="/cadastro" className="btn-primary">Agendar</Link>
+          <Link href="/cadastro" className="btn-primary whitespace-nowrap">Agendar consulta</Link>
         </div>
       </div>
       <nav className="container-x flex gap-4 overflow-x-auto pb-2 text-xs text-salvia-900 xl:hidden">
         {pillars.map((p) => (
           <Link key={p.slug} href={`/${p.slug}`} className="whitespace-nowrap">{p.title}</Link>
         ))}
-        <Link href="/entrar" className="whitespace-nowrap font-medium sm:hidden">Área do paciente</Link>
       </nav>
     </header>
   )

@@ -37,7 +37,7 @@ export function SignUpForm() {
     return (
       <div className="card bg-salvia-50">
         <h2 className="text-xl text-salvia-900">Confira seu e-mail</h2>
-        <p className="mt-2 text-salvia-900/80">Enviamos um link de confirmação. Depois de confirmar, você poderá completar sua ficha de saúde e solicitar a consulta.</p>
+        <p className="mt-2 text-salvia-900/80">Enviamos um link de confirmação. Depois de confirmar, você escolhe a modalidade e o melhor período para a consulta.</p>
       </div>
     )
 
@@ -75,7 +75,7 @@ export function SignUpForm() {
         </span>
       </label>
       {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-      <button disabled={loading} className="btn-primary w-full py-3">{loading ? 'Criando conta…' : 'Criar minha conta'}</button>
+      <button disabled={loading} className="btn-primary w-full py-3">{loading ? 'Criando cadastro…' : 'Continuar para o agendamento'}</button>
       <p className="text-center text-sm text-salvia-900/70">
         Já tem conta? <Link href="/entrar" className="font-medium text-terra-700">Entrar</Link>
       </p>

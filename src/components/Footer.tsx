@@ -19,6 +19,7 @@ export function Footer() {
               <li key={p.slug}><Link href={`/${p.slug}`} className="hover:text-creme">{p.title}</Link></li>
             ))}
             <li><Link href="/privacidade" className="hover:text-creme">Privacidade e LGPD</Link></li>
+            <li><Link href="/entrar" className="hover:text-creme">Já tenho consulta — entrar</Link></li>
           </ul>
         </div>
         <div className="text-sm">

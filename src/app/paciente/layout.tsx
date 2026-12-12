@@ -13,7 +13,6 @@ export default async function PacienteLayout({ children }: { children: React.Rea
       badge="Área do paciente"
       links={[
         { href: '/paciente', label: 'Minha jornada' },
-        { href: '/paciente#diario', label: 'Diário' },
         { href: '/paciente/ficha', label: 'Ficha de saúde' },
         ...(profile?.role === 'admin' ? [{ href: '/admin', label: 'Painel da médica' }] : []),
       ]}
