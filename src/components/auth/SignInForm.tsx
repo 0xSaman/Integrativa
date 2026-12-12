@@ -5,6 +5,13 @@ import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
+// Contas internas (ex.: equipe) entram só com o usuário: "bianca" → bianca@integrativa.local
+const INTERNAL_DOMAIN = 'integrativa.local'
+const toEmail = (login: string) => {
+  const v = login.trim().toLowerCase()
+  return v.includes('@') ? v : `${v}@${INTERNAL_DOMAIN}`
+}
+
 export function SignInForm() {
   const router = useRouter()
   const params = useSearchParams()
@@ -17,18 +24,18 @@ export function SignInForm() {
     setLoading(true)
     setMsg(null)
     const { error } = await createClient().auth.signInWithPassword({
-      email: String(f.get('email')),
+      email: toEmail(String(f.get('email'))),
       password: String(f.get('password')),
     })
     setLoading(false)
-    if (error) return setMsg({ ok: false, text: 'E-mail ou senha incorretos, ou e-mail ainda não confirmado.' })
+    if (error) return setMsg({ ok: false, text: 'Usuário/e-mail ou senha incorretos, ou e-mail ainda não confirmado.' })
     const next = params.get('next')
     router.push(next && next.startsWith('/') ? next : '/painel')
     router.refresh()
   }
 
   async function resetPassword(email: string) {
-    if (!email) return setMsg({ ok: false, text: 'Digite seu e-mail acima para receber o link.' })
+    if (!email || !email.includes('@')) return setMsg({ ok: false, text: 'Digite seu e-mail acima para receber o link. Contas de usuário interno trocam a senha com o administrador.' })
     await createClient().auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/auth/callback?next=/paciente/senha`,
     })
@@ -38,8 +45,8 @@ export function SignInForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="label" htmlFor="email">E-mail</label>
-        <input id="email" name="email" type="email" required className="input" autoComplete="email" />
+        <label className="label" htmlFor="email">E-mail ou usuário</label>
+        <input id="email" name="email" type="text" required className="input" autoComplete="username" autoCapitalize="none" />
       </div>
       <div>
         <label className="label" htmlFor="password">Senha</label>
