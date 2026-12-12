@@ -47,6 +47,7 @@ export type Profile = {
   consent_lgpd_at: string | null
   health_record: import('./health').HealthRecord | null
   ai_consent_at: string | null
+  interview_completed_at: string | null
   created_at: string
 }
 

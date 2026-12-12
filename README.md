@@ -11,7 +11,7 @@ Portal de Medicina Integrativa e Canabinoide: site público, cadastro de pacient
 | Site público | `/`, `/medicina-integrativa`, `/fitoterapia`, `/cannabis-medicinal`, `/jejum`, `/privacidade` | Hero, 4 pilares, frases, jornada, FAQ, WhatsApp flutuante, SEO (schema Physician) |
 | Cadastro / login | `/cadastro`, `/entrar` | Conta com e-mail e senha, consentimento LGPD, recuperação de senha |
 | Área do paciente | `/paciente`, `/paciente/ficha` | Ficha de saúde (anamnese), solicitar consulta, etapa do tratamento, orientações da médica, diário de bem-estar com gráfico |
-| Entrevista com IA | `/paciente/entrevista` | Chat com Claude que monta a ficha de saúde; paciente volta quando quiser para acrescentar; cada mudança vira entrada no histórico |
+| Conte-me sobre Você (agente IA) | `/paciente/entrevista` | Agente especialista em anamnese integrativa (`src/lib/ai/anamnese-agent.ts`): roteiro em 8 fases, registra a ficha durante a conversa, entrega resumo à médica ao concluir; paciente volta quando quiser para acrescentar |
 | Painel da médica | `/admin`, `/admin/agenda`, `/admin/pacientes/[id]` | Indicadores, solicitações (confirmar horário), agenda, pacientes por etapa, evolução clínica (privada/compartilhada), diário do paciente |
 
 ## Colocar no ar

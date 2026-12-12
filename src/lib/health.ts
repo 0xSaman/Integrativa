@@ -10,10 +10,12 @@ export const HEALTH_FIELDS = [
   { key: 'suplementos_fitoterapicos', label: 'Suplementos e fitoterápicos' },
   { key: 'alergias', label: 'Alergias e intolerâncias' },
   { key: 'sono', label: 'Sono' },
+  { key: 'energia', label: 'Energia ao longo do dia' },
   { key: 'alimentacao', label: 'Alimentação' },
   { key: 'intestino_digestao', label: 'Intestino e digestão' },
   { key: 'atividade_fisica', label: 'Atividade física' },
   { key: 'emocional_estresse', label: 'Emocional e estresse' },
+  { key: 'rotina_relacoes', label: 'Rotina, trabalho e relações', hint: 'Dia a dia, trabalho, família, vida social, propósito' },
   { key: 'habitos', label: 'Hábitos', hint: 'Álcool, tabaco, outras substâncias' },
   { key: 'saude_mulher', label: 'Saúde da mulher', hint: 'Ciclo, gestação, amamentação, menopausa (se aplicável)' },
   { key: 'exames_recentes', label: 'Exames recentes' },
@@ -27,7 +29,12 @@ export type HealthKey = (typeof HEALTH_FIELDS)[number]['key']
 export type HealthRecord = Partial<Record<HealthKey, string>>
 
 export const HEALTH_KEYS = HEALTH_FIELDS.map((f) => f.key) as HealthKey[]
-export const labelOf = (k: string) => HEALTH_FIELDS.find((f) => f.key === k)?.label ?? k
+const EXTRA_LABELS: Record<string, string> = {
+  resumo: 'Resumo para a médica',
+  pontos_de_atencao: 'Pontos para a médica avaliar',
+  perguntas_em_aberto: 'Perguntas em aberto',
+}
+export const labelOf = (k: string) => HEALTH_FIELDS.find((f) => f.key === k)?.label ?? EXTRA_LABELS[k] ?? k
 
 /** Campos legados do perfil espelhados a partir da ficha (usados em listagens) */
 export function legacyMirror(r: HealthRecord) {

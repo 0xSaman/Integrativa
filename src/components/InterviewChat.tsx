@@ -72,14 +72,13 @@ export function InterviewChat({ hasConsent }: { hasConsent: boolean }) {
         <Sparkles className="h-6 w-6 text-terra-500" />
         <h2 className="mt-3 text-xl text-salvia-900">Antes de começar</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-salvia-900/80">
-          <li>A entrevista é conduzida por uma inteligência artificial que organiza suas respostas para a médica.</li>
+          <li>A conversa é conduzida por uma assistente de inteligência artificial que organiza o que você contar para a médica.</li>
           <li>A assistente <strong>não faz diagnósticos nem indica tratamentos</strong> — isso é feito pela médica na consulta.</li>
           <li>Suas respostas são dados de saúde: ficam guardadas com segurança e são vistas apenas por você e pela médica. O texto é processado por um provedor de IA contratado, sem uso para treinar modelos.</li>
-          <li>Em caso de urgência, não use o chat: ligue 192 (SAMU) ou procure um pronto-socorro.</li>
         </ul>
         {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
         <div className="mt-5 flex flex-wrap gap-3">
-          <button onClick={accept} disabled={busy} className="btn-primary">Concordo e quero começar</button>
+          <button onClick={accept} disabled={busy} className="btn-primary">Concordo, vamos conversar</button>
           <Link href="/paciente/ficha" className="btn-ghost">Prefiro preencher o formulário</Link>
         </div>
       </div>

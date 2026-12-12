@@ -11,7 +11,7 @@ export function AnamneseForm({ profile, compact = false }: { profile: Profile; c
     <form action={saveAnamnese} className="space-y-5">
       <Link href="/paciente/entrevista" className="flex items-center gap-3 rounded-xl border border-terra-300 bg-terra-300/10 p-4 text-sm text-salvia-900 hover:bg-terra-300/20">
         <Sparkles className="h-5 w-5 shrink-0 text-terra-500" />
-        <span><strong>Prefere conversar?</strong> Faça a entrevista de saúde com a assistente virtual — ela preenche esta ficha para você.</span>
+        <span><strong>Prefere conversar?</strong> Em “Conte-me sobre Você”, a assistente da doutora preenche esta ficha com você.</span>
       </Link>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

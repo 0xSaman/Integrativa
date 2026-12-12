@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { NextResponse } from 'next/server'
 import { getSessionProfile } from '@/lib/supabase/server'
-import { DAILY_LIMIT, MODEL, greeting, systemPrompt, tools } from '@/lib/ai/interview'
+import { DAILY_LIMIT, MODEL, greeting, systemPrompt, tools } from '@/lib/ai/anamnese-agent'
 import { cleanRecord, diffRecord, legacyMirror, type HealthRecord } from '@/lib/health'
 import type { InterviewMessage } from '@/lib/types'
 
@@ -25,7 +25,6 @@ export async function POST(req: Request) {
 
   if (body.action === 'start') {
     const { count } = await supabase.from('interview_messages').select('id', { count: 'exact', head: true }).eq('patient_id', user.id)
-    const hasRecord = Object.keys(profile.health_record ?? {}).length > 0
     // inicia a conversa (ou retoma, para quem volta para acrescentar algo)
     const { data: last } = await supabase
       .from('interview_messages')
@@ -36,7 +35,7 @@ export async function POST(req: Request) {
       .maybeSingle()
     const stale = last && Date.now() - new Date(last.created_at).getTime() > 6 * 3600e3
     if (!count || stale) {
-      await supabase.from('interview_messages').insert({ patient_id: user.id, role: 'assistant', content: greeting(firstName, hasRecord && !!count) })
+      await supabase.from('interview_messages').insert({ patient_id: user.id, role: 'assistant', content: greeting(firstName, !!count) })
     }
     const { data } = await supabase.from('interview_messages').select('*').eq('patient_id', user.id).order('created_at')
     return NextResponse.json({ messages: data ?? [] })
@@ -80,6 +79,7 @@ export async function POST(req: Request) {
   if (messages[0]?.role === 'assistant') messages.unshift({ role: 'user', content: 'Olá, quero fazer minha entrevista de saúde.' })
 
   let record: HealthRecord = { ...(profile.health_record ?? {}) }
+  let concluded = !!profile.interview_completed_at
   let updated = false
   let reply = ''
   const client = new Anthropic()
@@ -89,7 +89,7 @@ export async function POST(req: Request) {
       const res = await client.messages.create({
         model: MODEL,
         max_tokens: 1200,
-        system: systemPrompt(profile, record),
+        system: systemPrompt(profile, record, concluded),
         tools,
         messages,
       })
@@ -101,10 +101,30 @@ export async function POST(req: Request) {
       messages.push({ role: 'assistant', content: res.content })
       const results: Anthropic.ToolResultBlockParam[] = []
       for (const tu of toolUses) {
-        const input = (tu.input ?? {}) as { campos?: Record<string, unknown>; resumo?: string; alerta?: string }
+        if (tu.name === 'concluir_entrevista') {
+          const input = (tu.input ?? {}) as { resumo?: string; pontos_de_atencao?: string; perguntas_em_aberto?: string }
+          if (!concluded) {
+            concluded = true
+            updated = true
+            await supabase.from('profiles').update({ interview_completed_at: new Date().toISOString() }).eq('id', user.id)
+            const changes: Record<string, string> = {}
+            if (input.resumo) changes.resumo = input.resumo
+            if (input.pontos_de_atencao) changes.pontos_de_atencao = input.pontos_de_atencao
+            if (input.perguntas_em_aberto) changes.perguntas_em_aberto = input.perguntas_em_aberto
+            await supabase.from('health_entries').insert({
+              patient_id: user.id,
+              source: 'ia',
+              summary: 'Entrevista "Conte-me sobre Você" concluída — resumo para a médica.',
+              changes,
+            })
+          }
+          results.push({ type: 'tool_result', tool_use_id: tu.id, content: 'Entrevista concluída e resumo enviado à médica.' })
+          continue
+        }
+        const input = (tu.input ?? {}) as { campos?: Record<string, unknown>; resumo?: string }
         const next = { ...record, ...cleanRecord(input.campos ?? {}) }
         const changes = diffRecord(record, next)
-        if (Object.keys(changes).length || input.alerta) {
+        if (Object.keys(changes).length) {
           record = next
           updated = true
           await supabase
@@ -114,9 +134,8 @@ export async function POST(req: Request) {
           await supabase.from('health_entries').insert({
             patient_id: user.id,
             source: 'ia',
-            summary: (input.alerta ? `⚠️ ${input.alerta} — ` : '') + (input.resumo || 'Ficha atualizada pela entrevista.'),
+            summary: input.resumo || 'Ficha atualizada pela conversa.',
             changes,
-            flag: !!input.alerta,
           })
         }
         results.push({ type: 'tool_result', tool_use_id: tu.id, content: 'Ficha atualizada.' })
@@ -130,5 +149,5 @@ export async function POST(req: Request) {
 
   if (!reply) reply = 'Anotado! Quer contar mais alguma coisa?'
   await supabase.from('interview_messages').insert({ patient_id: user.id, role: 'assistant', content: reply })
-  return NextResponse.json({ reply, updated })
+  return NextResponse.json({ reply, updated, concluded })
 }

@@ -1,4 +1,4 @@
-import { AlertTriangle, Bot, CheckCheck, UserRound } from 'lucide-react'
+import { Bot, CheckCheck, UserRound } from 'lucide-react'
 import { HEALTH_FIELDS, labelOf, type HealthRecord } from '@/lib/health'
 import type { HealthEntry, InterviewMessage, Profile } from '@/lib/types'
 import { fmtDateTime } from '@/lib/format'
@@ -55,17 +55,17 @@ export function HealthTimeline({ patientId, entries }: { patientId: string; entr
       {entries.length === 0 && <p className="mt-3 text-sm text-salvia-900/50">Sem atualizações ainda.</p>}
       <ol className="mt-4 max-h-[460px] space-y-3 overflow-y-auto pr-1">
         {entries.map((e) => (
-          <li key={e.id} className={`rounded-xl border p-3 ${e.flag ? 'border-red-300 bg-red-50' : e.reviewed_at ? 'border-areia bg-creme/50' : 'border-terra-300 bg-terra-300/10'}`}>
+          <li key={e.id} className={`rounded-xl border p-3 ${'resumo' in (e.changes ?? {}) ? 'border-salvia-300 bg-salvia-50' : e.reviewed_at ? 'border-areia bg-creme/50' : 'border-terra-300 bg-terra-300/10'}`}>
             <div className="flex items-center gap-2 text-xs text-salvia-700">
-              {e.flag ? <AlertTriangle className="h-3.5 w-3.5 text-red-600" /> : e.source === 'ia' ? <Bot className="h-3.5 w-3.5" /> : <UserRound className="h-3.5 w-3.5" />}
-              <span>{e.source === 'ia' ? 'Entrevista IA' : e.source === 'paciente' ? 'Paciente (formulário)' : 'Médica'}</span>
+              {e.source === 'ia' ? <Bot className="h-3.5 w-3.5" /> : <UserRound className="h-3.5 w-3.5" />}
+              <span>{e.source === 'ia' ? 'Conte-me sobre Você (IA)' : e.source === 'paciente' ? 'Paciente (formulário)' : 'Médica'}</span>
               <span>· {fmtDateTime(e.created_at)}</span>
               {!e.reviewed_at && <span className="ml-auto h-2 w-2 rounded-full bg-terra-500" aria-label="Não lido" />}
             </div>
             <p className="mt-1 text-sm text-salvia-900">{e.summary}</p>
             {Object.keys(e.changes ?? {}).length > 0 && (
-              <details className="mt-2 text-xs">
-                <summary className="cursor-pointer text-salvia-700">Ver o que mudou</summary>
+              <details className="mt-2 text-xs" open={'resumo' in e.changes}>
+                <summary className="cursor-pointer text-salvia-700">{'resumo' in e.changes ? 'Resumo da entrevista' : 'Ver o que mudou'}</summary>
                 <dl className="mt-2 space-y-2">
                   {Object.entries(e.changes).map(([k, v]) => (
                     <div key={k}>
@@ -88,7 +88,7 @@ export function InterviewTranscript({ messages }: { messages: InterviewMessage[]
     <section className="card bg-white">
       <details>
         <summary className="cursor-pointer text-xl text-salvia-900">
-          Conversa da entrevista <span className="text-sm text-salvia-900/50">({messages.length} mensagens)</span>
+          Conversa “Conte-me sobre Você” <span className="text-sm text-salvia-900/50">({messages.length} mensagens)</span>
         </summary>
         <div className="mt-4 max-h-[520px] space-y-2 overflow-y-auto pr-1">
           {messages.map((m) => (

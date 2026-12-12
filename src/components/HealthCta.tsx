@@ -10,16 +10,16 @@ export function HealthCta({ firstTime, lastUpdate = null }: { firstTime: boolean
           <MessagesSquare className="h-5 w-5" />
         </span>
         <div>
-          <h2 className="text-xl text-salvia-900">{firstTime ? 'Faça sua entrevista de saúde' : 'Seu histórico de saúde'}</h2>
+          <h2 className="text-xl text-salvia-900">Conte-me sobre Você</h2>
           <p className="mt-1 text-sm text-salvia-900/70">
             {firstTime
-              ? 'Converse com a assistente virtual da doutora: ela monta sua ficha de saúde para a consulta. Leva cerca de 10 minutos.'
-              : `Lembrou de algo? Acrescente a qualquer momento — a doutora é avisada.${lastUpdate ? ` Última atualização: ${fmtDate(lastUpdate)}.` : ''}`}
+              ? 'Uma conversa com a assistente da doutora para conhecer a sua história de saúde antes da consulta. Leva cerca de 15 minutos e você pode pausar quando quiser.'
+              : `Lembrou de algo? Conte quando quiser — a doutora é avisada.${lastUpdate ? ` Última atualização: ${fmtDate(lastUpdate)}.` : ''}`}
           </p>
         </div>
       </div>
       <div className="flex shrink-0 flex-wrap gap-2">
-        <Link href="/paciente/entrevista" className="btn-terra">{firstTime ? 'Começar entrevista' : 'Acrescentar informação'}</Link>
+        <Link href="/paciente/entrevista" className="btn-terra">{firstTime ? 'Começar conversa' : 'Acrescentar informação'}</Link>
         <Link href="/paciente/ficha" className="btn-ghost">{firstTime ? 'Usar formulário' : 'Ver ficha'}</Link>
       </div>
     </section>

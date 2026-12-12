@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { AlertTriangle, CalendarDays, ClipboardList, MessagesSquare, Users, UserPlus } from 'lucide-react'
+import { CalendarDays, ClipboardList, MessagesSquare, Users, UserPlus } from 'lucide-react'
 import { getSessionProfile } from '@/lib/supabase/server'
 import { ScheduleForm, StatusButtons } from '@/components/admin/ScheduleForm'
 import { STAGES, type Appointment, type HealthEntry, type Profile } from '@/lib/types'
@@ -24,7 +24,6 @@ export default async function AdminHome() {
       .from('health_entries')
       .select('*, profiles(full_name)')
       .is('reviewed_at', null)
-      .order('flag', { ascending: false })
       .order('created_at', { ascending: false })
       .limit(10),
   ])
@@ -70,7 +69,7 @@ export default async function AdminHome() {
             {updates.map((u) => (
               <li key={u.id} className="py-2.5">
                 <Link href={`/admin/pacientes/${u.patient_id}`} className="flex items-start gap-3 hover:underline">
-                  {u.flag ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" /> : <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-terra-500" />}
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-terra-500" />
                   <span className="text-sm">
                     <strong className="text-salvia-900">{u.profiles?.full_name}</strong>{' '}
                     <span className="text-salvia-900/70">{u.summary}</span>
