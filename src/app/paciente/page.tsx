@@ -6,7 +6,7 @@ import { HealthCta } from '@/components/HealthCta'
 import { StageTrack } from '@/components/StageTrack'
 import { WellbeingChart } from '@/components/Sparkline'
 import { APPOINTMENT_STATUS, type Appointment, type Checkin, type Note } from '@/lib/types'
-import { fmtDate, fmtDateTime } from '@/lib/format'
+import { firstNameOf, fmtDate, fmtDateTime } from '@/lib/format'
 import { quotes, whatsappLink } from '@/lib/site'
 import { requestAppointment, saveCheckin } from './actions'
 
@@ -32,7 +32,7 @@ export default async function PacienteHome({ searchParams }: { searchParams: Pro
   const sharedNotes = (notes ?? []) as Note[]
   const diary = (checkins ?? []) as Checkin[]
   const pending = appointments.find((a) => a.status === 'solicitada' || a.status === 'confirmada')
-  const firstName = profile.full_name.split(' ')[0] || 'paciente'
+  const firstName = firstNameOf(profile.full_name, 'paciente')
   const needsAnamnese = !profile.main_complaint
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
   // A área de acompanhamento é liberada após a consulta ser confirmada (ou se a médica avançar a etapa)

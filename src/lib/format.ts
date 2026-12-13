@@ -19,3 +19,9 @@ export const waLink = (phone: string | null) => {
   if (digits.length <= 11) digits = '55' + digits
   return `https://wa.me/${digits}`
 }
+
+/** Primeiro nome ignorando títulos (Dr., Dra., Sr., Sra.) */
+export function firstNameOf(full: string | null | undefined, fallback = '') {
+  const parts = (full ?? '').trim().split(/\s+/).filter((p) => !/^(dr|dra|sr|sra|prof|profa)\.?$/i.test(p))
+  return parts[0] || fallback
+}

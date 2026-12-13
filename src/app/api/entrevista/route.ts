@@ -1,3 +1,4 @@
+import { firstNameOf } from '@/lib/format'
 import Anthropic from '@anthropic-ai/sdk'
 import { NextResponse } from 'next/server'
 import { getSessionProfile } from '@/lib/supabase/server'
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
   if (!user || !profile) return NextResponse.json({ error: 'Sessão expirada. Entre novamente.' }, { status: 401 })
 
   const body = (await req.json().catch(() => ({}))) as Body
-  const firstName = profile.full_name.split(' ')[0] || 'tudo bem'
+  const firstName = firstNameOf(profile.full_name, 'tudo bem')
 
   if (body.action === 'consent') {
     await supabase.from('profiles').update({ ai_consent_at: new Date().toISOString() }).eq('id', user.id)
