@@ -6,6 +6,7 @@
  *   GEMINI_MODEL / ANTHROPIC_MODEL / GROQ_MODEL = modelo de cada provedor (opcional)
  *   AI_MODEL    = opcional, sobrescreve o modelo de qualquer provedor
  *   AI_BASE_URL = obrigatório apenas para openai-compatible
+ *   GEMINI_FALLBACK_MODEL / AI_FALLBACK_MODEL = reserva quando o principal estiver sobrecarregado (padrão gemini-3.5-flash)
  *
  * Fase de testes: AI_PROVIDER=gemini (camada gratuita — usar só dados fictícios).
  * Produção: AI_PROVIDER=anthropic + ANTHROPIC_API_KEY.
@@ -86,7 +87,7 @@ async function runAnthropic(cfg: Cfg, { system, history, tools, onTool, maxSteps
 }
 
 async function runOpenAI(cfg: Cfg, { system, history, tools, onTool, maxSteps = 4 }: Opts) {
-  const client = new OpenAI({ apiKey: cfg.apiKey, baseURL: cfg.baseURL, timeout: 50000, maxRetries: 0 })
+  const client = new OpenAI({ apiKey: cfg.apiKey, baseURL: cfg.baseURL, timeout: 25000, maxRetries: 0 })
   const oaTools = tools.map((t) => ({
     type: 'function' as const,
     function: { name: t.name, description: t.description, parameters: t.input_schema },
@@ -95,8 +96,7 @@ async function runOpenAI(cfg: Cfg, { system, history, tools, onTool, maxSteps = 
   const convo: any[] = history.map((m) => ({ role: m.role, content: m.content }))
   let reply = ''
   for (let step = 0; step < maxSteps; step++) {
-    const res = await client.chat.completions.create({
-      model: cfg.model,
+    const res = await createWithFallback(client, cfg, {
       max_tokens: 1500,
       messages: [{ role: 'system', content: system() }, ...convo],
       tools: oaTools,
@@ -121,4 +121,25 @@ async function runOpenAI(cfg: Cfg, { system, history, tools, onTool, maxSteps = 
     }
   }
   return reply
+}
+
+/** Modelo reserva quando o principal está sobrecarregado (503), sem cota (429) ou demora demais */
+function fallbackModel(cfg: Cfg) {
+  if (process.env.AI_FALLBACK_MODEL) return process.env.AI_FALLBACK_MODEL
+  if (cfg.provider === 'gemini') return process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash'
+  return null
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function createWithFallback(client: OpenAI, cfg: Cfg, params: any) {
+  try {
+    return await client.chat.completions.create({ ...params, model: cfg.model })
+  } catch (e) {
+    const status = (e as { status?: number })?.status
+    const timedOut = e instanceof OpenAI.APIConnectionTimeoutError
+    const alt = fallbackModel(cfg)
+    if (!alt || alt === cfg.model || !(status === 503 || status === 429 || status === 500 || timedOut)) throw e
+    console.warn(`IA: ${cfg.model} indisponível (${status ?? 'timeout'}), usando ${alt}`)
+    return await client.chat.completions.create({ ...params, model: alt })
+  }
 }
