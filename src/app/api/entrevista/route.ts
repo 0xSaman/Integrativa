@@ -131,7 +131,8 @@ export async function POST(req: Request) {
     })
   } catch (e) {
     console.error('entrevista IA', aiConfig().provider, e)
-    return NextResponse.json({ error: 'A assistente está indisponível no momento. Tente novamente em instantes.' }, { status: 502 })
+    const detail = profile.role === 'admin' ? `${aiConfig().provider}/${aiConfig().model}: ${String((e as Error)?.message ?? e).slice(0, 400)}` : undefined
+    return NextResponse.json({ error: 'A assistente está indisponível no momento. Tente novamente em instantes.', detail }, { status: 502 })
   }
 
   if (!reply) reply = 'Anotado! Quer contar mais alguma coisa?'
