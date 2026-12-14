@@ -3,7 +3,8 @@
  *
  *   AI_PROVIDER = anthropic (padrão) | gemini | groq | openai-compatible
  *   AI_API_KEY  = chave do provedor (para anthropic também aceita ANTHROPIC_API_KEY; para gemini, GEMINI_API_KEY)
- *   AI_MODEL    = opcional, sobrescreve o modelo padrão do provedor
+ *   GEMINI_MODEL / ANTHROPIC_MODEL / GROQ_MODEL = modelo de cada provedor (opcional)
+ *   AI_MODEL    = opcional, sobrescreve o modelo de qualquer provedor
  *   AI_BASE_URL = obrigatório apenas para openai-compatible
  *
  * Fase de testes: AI_PROVIDER=gemini (camada gratuita — usar só dados fictícios).
@@ -20,7 +21,7 @@ export type ToolHandler = (name: string, input: Record<string, unknown>) => Prom
 
 const DEFAULTS: Record<Provider, { model: string; baseURL?: string }> = {
   anthropic: { model: 'claude-sonnet-5-5' },
-  gemini: { model: 'gemini-3.8-flash', baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/' },
+  gemini: { model: 'gemini-3.6-flash', baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/' },
   groq: { model: 'openai/gpt-oss-120b', baseURL: 'https://api.groq.com/openai/v1' },
   'openai-compatible': { model: '' },
 }
@@ -35,7 +36,9 @@ export function aiConfig() {
   )
     ?.trim()
     .replace(/^["']|["']$/g, '')
-  const model = process.env.AI_MODEL || process.env.ANTHROPIC_MODEL || DEFAULTS[provider].model
+  const providerModel =
+    provider === 'anthropic' ? process.env.ANTHROPIC_MODEL : provider === 'gemini' ? process.env.GEMINI_MODEL : provider === 'groq' ? process.env.GROQ_MODEL : undefined
+  const model = process.env.AI_MODEL || providerModel || DEFAULTS[provider].model
   const baseURL = process.env.AI_BASE_URL || DEFAULTS[provider].baseURL
   return { provider, apiKey, model, baseURL, testMode: provider !== 'anthropic' }
 }
