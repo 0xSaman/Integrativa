@@ -29,16 +29,21 @@ export default function Home() {
     <>
       <Header />
       <main className="-mt-[76px]">
-        {/* TOPO */}
-        <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
+        {/* TOPO — retrato da doutora */}
+        <section id="sobre" className="relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
           <Aurora />
-          <div className="container-x relative grid items-center gap-14 md:grid-cols-[1.1fr_1fr]">
+          <div className="container-x relative grid items-center gap-14 md:grid-cols-[1.15fr_1fr] lg:gap-20">
             <div>
-              <p className="animate-rise text-sm font-medium text-terra-700">{site.tagline} · {site.crm}</p>
+              <p className="flex animate-rise items-center gap-2 text-sm font-medium text-terra-700">
+                <LogoMark className="h-6 w-6" /> {site.name} · Médica · {site.crm}
+              </p>
               <h1 className="mt-5 animate-rise text-[42px] leading-[1.05] text-salvia-900 [animation-delay:.1s] sm:text-6xl lg:text-[68px]">
                 Cuidar da pessoa inteira, não apenas do sintoma.
               </h1>
-              <p className="mt-6 max-w-lg animate-rise text-lg leading-relaxed text-tinta/75 [animation-delay:.2s]">{site.bioShort}</p>
+              <p className="mt-6 max-w-lg animate-rise text-lg leading-relaxed text-tinta/75 [animation-delay:.2s]">
+                Medicina Integrativa e Canabinoide para otimizar a saúde e a longevidade. Alimentação, sono, movimento, emoções e
+                natureza fazem parte do tratamento — junto com a medicina baseada em evidências.
+              </p>
               <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:.3s]">
                 <Link href="/cadastro" className="btn-primary px-6 py-3.5 text-base">
                   Agendar consulta <ArrowRight className="h-4 w-4" />
@@ -52,15 +57,40 @@ export default function Home() {
                 <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-salvia-500" /> Seus dados protegidos (LGPD)</li>
               </ul>
             </div>
-            <HeroOrbit />
+
+            <div className="relative mx-auto w-full max-w-[400px] animate-pop [animation-delay:.15s]">
+              <div className="absolute -inset-3 animate-morph bg-gradient-to-br from-ceu-200 via-salvia-100 to-terra-300/70 [animation-delay:-4s]" aria-hidden />
+              <div className="relative aspect-[4/5] animate-morph overflow-hidden bg-ceu-100">
+                <Image
+                  src={retrato}
+                  alt="Dra. Bianca Bragaglia, médica de Medicina Integrativa e Canabinoide, sorrindo, de jaleco branco"
+                  placeholder="blur"
+                  priority
+                  sizes="(min-width: 768px) 400px, 90vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <figure className="relative mx-6 -mt-12 animate-rise -rotate-1 rounded-3xl border border-white/70 bg-white/90 p-4 shadow-[0_20px_44px_-24px_rgba(28,54,64,.5)] backdrop-blur-md [animation-delay:.7s] sm:absolute sm:-bottom-10 sm:-right-10 sm:mx-0 sm:mt-0 sm:w-[230px] lg:-right-16">
+                <svg viewBox="0 0 48 36" className="h-3.5 w-5 text-terra-500" aria-hidden>
+                  <path fill="currentColor" d="M0 36V22C0 9.6 6.4 2.2 19 0l1.6 5C13.4 7 10.2 11.2 10 17h9v19H0Zm27 0V22C27 9.6 33.4 2.2 46 0l1.6 5c-7.2 2-10.4 6.2-10.6 12h9v19H27Z" />
+                </svg>
+                <blockquote className="mt-2 font-serif text-[14px] leading-snug text-salvia-900">{quotes[8].text}</blockquote>
+                <figcaption className="mt-1 text-right font-script text-[26px] leading-none text-terra-700">Dra. Bianca Bragaglia</figcaption>
+              </figure>
+            </div>
           </div>
         </section>
 
         {/* QUATRO CAMINHOS */}
         <section id="temas" className="container-x py-16">
-          <div className="max-w-2xl">
-            <h2 className="text-4xl text-salvia-900 sm:text-5xl">Quatro caminhos de cuidado</h2>
-            <p className="mt-4 text-lg text-tinta/70">Cada plano combina o que faz sentido para a sua história — sempre com avaliação médica.</p>
+          <div className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
+            <div className="max-w-2xl">
+              <h2 className="text-4xl text-salvia-900 sm:text-5xl">Quatro caminhos de cuidado</h2>
+              <p className="mt-4 text-lg text-tinta/70">Cada plano combina o que faz sentido para a sua história — sempre com avaliação médica.</p>
+            </div>
+            <div className="hidden w-full max-w-[340px] justify-self-center md:block">
+              <HeroOrbit />
+            </div>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {pillars.map((p, i) => (
@@ -91,41 +121,6 @@ export default function Home() {
         <section className="container-x py-12">
           <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-ceu-100 via-creme to-salvia-100 px-6 py-16 sm:px-16 sm:py-20">
             <QuoteRotator quotes={[quotes[0], quotes[1], quotes[3], quotes[4], quotes[6], quotes[8]]} />
-          </div>
-        </section>
-
-        {/* SOBRE */}
-        <section id="sobre" className="container-x grid items-center gap-12 py-20 md:grid-cols-[1fr_1.2fr]">
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute -inset-3 animate-morph bg-gradient-to-br from-ceu-200 via-salvia-100 to-terra-300/70 [animation-delay:-4s]" aria-hidden />
-            <div className="relative aspect-[4/5] animate-morph overflow-hidden bg-ceu-100">
-              <Image
-                src={retrato}
-                alt="Dra. Bianca Bragaglia, médica de Medicina Integrativa e Canabinoide, sorrindo, de jaleco branco"
-                placeholder="blur"
-                sizes="(min-width: 768px) 384px, 90vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <figure className="relative mx-4 -mt-16 -rotate-1 rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_24px_50px_-24px_rgba(28,54,64,.5)] backdrop-blur-md sm:absolute sm:-bottom-16 sm:-right-14 sm:mx-0 sm:mt-0 sm:w-[290px] lg:-right-24">
-              <svg viewBox="0 0 48 36" className="h-5 w-7 text-terra-500" aria-hidden>
-                <path fill="currentColor" d="M0 36V22C0 9.6 6.4 2.2 19 0l1.6 5C13.4 7 10.2 11.2 10 17h9v19H0Zm27 0V22C27 9.6 33.4 2.2 46 0l1.6 5c-7.2 2-10.4 6.2-10.6 12h9v19H27Z" />
-              </svg>
-              <blockquote className="mt-3 font-serif text-[17px] leading-snug text-salvia-900">{quotes[8].text}</blockquote>
-              <figcaption className="mt-2 text-right font-script text-[34px] leading-none text-terra-700">Dra. Bianca Bragaglia</figcaption>
-            </figure>
-          </div>
-          <div>
-            <h2 className="text-4xl text-salvia-900 sm:text-5xl">{site.name}</h2>
-            <p className="mt-2 text-sm font-medium text-terra-700">Médica · {site.crm}</p>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-tinta/75">
-              <p>
-                Atuação em Medicina Integrativa e Canabinoide, com foco em otimização da saúde, longevidade e qualidade de vida. O
-                cuidado começa por uma escuta atenta da sua história.
-              </p>
-              <p>Alimentação, sono, movimento, emoções e contato com a natureza fazem parte do tratamento — junto com a medicina baseada em evidências.</p>
-              {/* TODO: formação e pós-graduações concluídas (permitido pela Res. CFM 2.336/2023) */}
-            </div>
           </div>
         </section>
 
