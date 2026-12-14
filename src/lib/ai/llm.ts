@@ -29,9 +29,12 @@ export function aiConfig() {
   const provider = ((process.env.AI_PROVIDER || 'anthropic').toLowerCase() as Provider) in DEFAULTS
     ? ((process.env.AI_PROVIDER || 'anthropic').toLowerCase() as Provider)
     : 'anthropic'
-  const apiKey =
+  const apiKey = (
     process.env.AI_API_KEY ||
     (provider === 'anthropic' ? process.env.ANTHROPIC_API_KEY : provider === 'gemini' ? process.env.GEMINI_API_KEY : provider === 'groq' ? process.env.GROQ_API_KEY : undefined)
+  )
+    ?.trim()
+    .replace(/^["']|["']$/g, '')
   const model = process.env.AI_MODEL || process.env.ANTHROPIC_MODEL || DEFAULTS[provider].model
   const baseURL = process.env.AI_BASE_URL || DEFAULTS[provider].baseURL
   return { provider, apiKey, model, baseURL, testMode: provider !== 'anthropic' }
