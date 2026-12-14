@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import '@fontsource-variable/fraunces'
-import '@fontsource-variable/inter'
+import '@fontsource/young-serif'
+import '@fontsource-variable/figtree'
 import './globals.css'
 import { site } from '@/lib/site'
 

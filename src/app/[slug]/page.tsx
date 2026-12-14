@@ -5,7 +5,7 @@ import { AlertTriangle, ArrowRight, Check, MessageCircle } from 'lucide-react'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { QuoteBand } from '@/components/QuoteBand'
-import { PillarIcon } from '@/components/Icons'
+import { Aurora, PillarIcon } from '@/components/Icons'
 import { pillars, whatsappLink } from '@/lib/site'
 
 export const dynamicParams = false
@@ -30,23 +30,29 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
     <>
       <Header />
       <main>
-        <section className="container-x py-14 md:py-20">
-          <div className="flex items-center gap-3">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-salvia-100 text-salvia-700">
-              <PillarIcon name={p.icon} className="h-6 w-6" />
-            </span>
-            <p className="eyebrow">{p.kicker}</p>
-          </div>
-          <h1 className="mt-5 max-w-3xl text-4xl text-salvia-900 sm:text-5xl">{p.title}</h1>
-          <div className="mt-6 max-w-3xl space-y-4 text-lg text-salvia-900/80">
-            {p.intro.map((t) => <p key={t}>{t}</p>)}
+        <section className="relative -mt-[76px] overflow-hidden pb-14 pt-32 md:pb-20 md:pt-40">
+          <Aurora />
+          <div className="container-x relative grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+            <div>
+              <p className="animate-rise text-sm font-medium text-terra-700">{p.kicker}</p>
+              <h1 className="mt-4 max-w-3xl animate-rise text-5xl leading-[1.05] text-salvia-900 [animation-delay:.1s] sm:text-6xl">{p.title}</h1>
+              <div className="mt-6 max-w-2xl animate-rise space-y-4 text-lg leading-relaxed text-tinta/75 [animation-delay:.2s]">
+                {p.intro.map((t) => <p key={t}>{t}</p>)}
+              </div>
+            </div>
+            <div className="relative mx-auto grid aspect-square w-full max-w-[300px] animate-pop place-items-center [animation-delay:.25s]">
+              <div className="absolute inset-0 animate-morph bg-gradient-to-br from-ceu-200 via-salvia-100 to-terra-300/70" />
+              <div className="absolute inset-6 animate-orbit rounded-full border border-dashed border-white/80" />
+              <PillarIcon name={p.icon} className="relative h-32 w-32 animate-breathe text-salvia-900" />
+            </div>
           </div>
         </section>
 
         <section className="container-x grid gap-5 sm:grid-cols-2">
           {p.sections.map((s) => (
-            <div key={s.title} className="card">
-              <h2 className="text-xl text-salvia-900">{s.title}</h2>
+            <div key={s.title} className="rounded-[2rem] border border-areia bg-white/80 p-7">
+              <span className="mb-4 block h-1.5 w-10 rounded-full bg-gradient-to-r from-ceu-300 via-salvia-300 to-terra-300" />
+              <h2 className="text-2xl text-salvia-900">{s.title}</h2>
               <p className="mt-2 text-salvia-900/75">{s.body}</p>
             </div>
           ))}
@@ -57,7 +63,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
         </section>
 
         <section className="container-x grid gap-8 md:grid-cols-2">
-          <div className="card bg-salvia-50">
+          <div className="rounded-[2rem] bg-salvia-100/70 p-8">
             <h2 className="text-2xl text-salvia-900">Para quem pode ser indicado</h2>
             <ul className="mt-4 space-y-2">
               {p.forWhom.map((f) => (
@@ -66,7 +72,7 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             </ul>
             <p className="mt-4 text-xs text-salvia-700">A indicação é sempre individual e definida em consulta.</p>
           </div>
-          <div className="card border-terra-300/60 bg-terra-300/10">
+          <div className="rounded-[2rem] bg-terra-300/20 p-8">
             <h2 className="text-2xl text-salvia-900">Cuidados importantes</h2>
             <ul className="mt-4 space-y-2">
               {p.care.map((c) => (
@@ -89,27 +95,28 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
         </section>
 
         <section className="container-x">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-salvia-700 px-8 py-10 text-creme sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-[2.5rem] bg-salvia-900 px-8 py-10 text-white sm:flex-row sm:items-center sm:px-12">
             <div>
               <h2 className="text-2xl sm:text-3xl">Quer saber se é indicado para você?</h2>
-              <p className="mt-2 text-salvia-100">Agende uma avaliação individual.</p>
+              <p className="mt-2 text-ceu-100/85">Agende uma avaliação individual.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/cadastro" className="btn bg-creme text-salvia-900 hover:bg-white">Agendar consulta</Link>
-              <a href={whatsappLink(`Olá, Dra. Bianca! Tenho interesse em ${p.title}.`)} target="_blank" rel="noopener" className="btn border border-creme/50 hover:bg-white/10">
+              <Link href="/cadastro" className="btn-terra">Agendar consulta</Link>
+              <a href={whatsappLink(`Olá, Dra. Bianca! Tenho interesse em ${p.title}.`)} target="_blank" rel="noopener" className="btn border border-white/30 text-white hover:bg-white/10">
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </a>
             </div>
           </div>
         </section>
 
-        <section className="container-x pt-14">
-          <p className="eyebrow">Conheça também</p>
+        <section className="container-x pt-16">
+          <h2 className="text-3xl text-salvia-900">Conheça também</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {others.map((o) => (
-              <Link key={o.slug} href={`/${o.slug}`} className="card flex items-center justify-between hover:bg-white">
-                <span className="font-serif text-lg text-salvia-900">{o.title}</span>
-                <ArrowRight className="h-4 w-4 text-terra-700" />
+              <Link key={o.slug} href={`/${o.slug}`} className="group flex items-center gap-4 rounded-[2rem] border border-areia bg-white/80 p-5 transition hover:bg-white">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ceu-100 text-terra-500"><PillarIcon name={o.icon} className="h-7 w-7" /></span>
+                <span className="flex-1 font-serif text-lg text-salvia-900">{o.title}</span>
+                <ArrowRight className="h-4 w-4 text-terra-700 transition group-hover:translate-x-1" />
               </Link>
             ))}
           </div>

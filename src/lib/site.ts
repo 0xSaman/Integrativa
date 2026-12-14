@@ -7,7 +7,7 @@ export const site = {
   rqe: '',
   tagline: 'Medicina Integrativa e Canabinoide',
   bioShort:
-    'Otimização da saúde e longevidade, qualidade de vida e bem-estar — com um cuidado que olha para a pessoa inteira, não apenas para o sintoma.',
+    'Medicina integrativa e canabinoide para otimizar a saúde, ganhar longevidade e viver com mais bem-estar — unindo ciência, natureza e bons hábitos.',
   whatsapp: '5548991304573',
   whatsappDisplay: '(48) 99130-4573',
   instagram: 'https://www.instagram.com/drabiancabragaglia/',

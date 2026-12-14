@@ -1,162 +1,191 @@
 import Link from 'next/link'
-import { ArrowRight, MessageCircle, ShieldCheck, Stethoscope, Video } from 'lucide-react'
+import { Activity, ArrowRight, CalendarHeart, MessageCircle, MessagesSquare, ShieldCheck, Sprout, Video } from 'lucide-react'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
-import { QuoteBand } from '@/components/QuoteBand'
-import { BotanicalArt, PillarIcon } from '@/components/Icons'
-import { faq, journey, pillars, quotes, site, whatsappLink } from '@/lib/site'
+import { QuoteRotator } from '@/components/QuoteRotator'
+import { InView } from '@/components/InView'
+import { Aurora, HeroOrbit, LogoMark, PillarIcon } from '@/components/Icons'
+import { faq, pillars, quotes, site, whatsappLink } from '@/lib/site'
+
+const TILE = [
+  'bg-ceu-100/70 hover:bg-ceu-100',
+  'bg-salvia-100/70 hover:bg-salvia-100',
+  'bg-terra-300/25 hover:bg-terra-300/35',
+  'bg-ceu-50 hover:bg-white',
+]
+const ICON_BG = ['bg-white text-ceu-700', 'bg-white text-salvia-700', 'bg-white text-terra-700', 'bg-ceu-100 text-salvia-900']
+
+const STEPS = [
+  { icon: CalendarHeart, title: 'Agende', body: 'Crie seu cadastro e escolha consulta presencial ou online.' },
+  { icon: MessagesSquare, title: 'Conte-me sobre você', body: 'Uma conversa guiada monta sua ficha de saúde antes da consulta.' },
+  { icon: Sprout, title: 'Plano integrativo', body: 'Condutas personalizadas, unindo ciência, natureza e hábitos.' },
+  { icon: Activity, title: 'Acompanhamento', body: 'Diário de bem-estar, retornos e ajustes no seu ritmo.' },
+]
 
 export default function Home() {
   return (
     <>
       <Header />
-      <main>
-        {/* HERO */}
-        <section className="container-x grid items-center gap-10 py-14 md:grid-cols-[1.15fr_1fr] md:py-24">
-          <div>
-            <p className="eyebrow">{site.tagline}</p>
-            <h1 className="mt-4 text-4xl leading-[1.1] text-salvia-900 sm:text-5xl lg:text-6xl">
-              Cuidar da pessoa inteira, <em className="text-terra-700">não apenas do sintoma.</em>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-salvia-900/80">{site.bioShort}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/cadastro" className="btn-primary px-6 py-3 text-base">
-                Iniciar minha jornada <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a href={whatsappLink()} target="_blank" rel="noopener" className="btn-ghost px-6 py-3 text-base">
-                <MessageCircle className="h-4 w-4" /> Falar no WhatsApp
-              </a>
+      <main className="-mt-[76px]">
+        {/* TOPO */}
+        <section className="relative overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
+          <Aurora />
+          <div className="container-x relative grid items-center gap-14 md:grid-cols-[1.1fr_1fr]">
+            <div>
+              <p className="animate-rise text-sm font-medium text-terra-700">{site.tagline} · {site.crm}</p>
+              <h1 className="mt-5 animate-rise text-[42px] leading-[1.05] text-salvia-900 [animation-delay:.1s] sm:text-6xl lg:text-[68px]">
+                Cuidar da pessoa inteira, não apenas do sintoma.
+              </h1>
+              <p className="mt-6 max-w-lg animate-rise text-lg leading-relaxed text-tinta/75 [animation-delay:.2s]">{site.bioShort}</p>
+              <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:.3s]">
+                <Link href="/cadastro" className="btn-primary px-6 py-3.5 text-base">
+                  Agendar consulta <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a href={whatsappLink()} target="_blank" rel="noopener" className="btn-ghost px-6 py-3.5 text-base">
+                  <MessageCircle className="h-4 w-4 text-terra-500" /> Conversar no WhatsApp
+                </a>
+              </div>
+              <ul className="mt-10 flex animate-rise flex-wrap gap-x-6 gap-y-2 text-sm text-tinta/65 [animation-delay:.4s]">
+                <li className="flex items-center gap-2"><Video className="h-4 w-4 text-ceu-500" /> Presencial e online</li>
+                <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-salvia-500" /> Seus dados protegidos (LGPD)</li>
+              </ul>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-salvia-700">
-              <span className="flex items-center gap-2"><Stethoscope className="h-4 w-4" /> {site.crm}</span>
-              <span className="flex items-center gap-2"><Video className="h-4 w-4" /> Presencial e online</span>
-              <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> Dados protegidos (LGPD)</span>
-            </div>
-          </div>
-          <div className="relative mx-auto w-full max-w-sm">
-            {/* Substitua por /public/bianca.jpg quando houver foto autorizada */}
-            <BotanicalArt className="w-full drop-shadow-sm" />
-            <div className="absolute -bottom-4 -left-4 max-w-[230px] rounded-2xl bg-white p-4 text-sm shadow-lg">
-              <p className="font-serif text-salvia-900">“{quotes[8].text}”</p>
-              <p className="mt-1 text-xs text-salvia-700">— Dra. Bianca</p>
-            </div>
+            <HeroOrbit />
           </div>
         </section>
 
-        {/* PILARES */}
-        <section id="pilares" className="container-x py-12">
+        {/* QUATRO CAMINHOS */}
+        <section id="temas" className="container-x py-16">
           <div className="max-w-2xl">
-            <p className="eyebrow">Áreas de cuidado</p>
-            <h2 className="mt-3 text-3xl text-salvia-900 sm:text-4xl">Quatro caminhos, um mesmo propósito: sua saúde em equilíbrio.</h2>
+            <h2 className="text-4xl text-salvia-900 sm:text-5xl">Quatro caminhos de cuidado</h2>
+            <p className="mt-4 text-lg text-tinta/70">Cada plano combina o que faz sentido para a sua história — sempre com avaliação médica.</p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            {pillars.map((p) => (
-              <Link key={p.slug} href={`/${p.slug}`} className="card group flex flex-col transition hover:-translate-y-0.5 hover:shadow-md">
-                <div className="flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-salvia-50 text-salvia-700">
-                    <PillarIcon name={p.icon} className="h-5 w-5" />
-                  </span>
-                  <span className="eyebrow">{p.kicker}</span>
-                </div>
-                <h3 className="mt-4 text-2xl text-salvia-900">{p.title}</h3>
-                <p className="mt-2 flex-1 text-salvia-900/75">{p.summary}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-terra-700">
-                  Saiba mais <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {pillars.map((p, i) => (
+              <Link
+                key={p.slug}
+                href={`/${p.slug}`}
+                className={`group relative flex flex-col overflow-hidden rounded-[2rem] p-7 transition duration-500 sm:p-9 ${TILE[i]}`}
+              >
+                <span className={`grid h-16 w-16 place-items-center rounded-2xl shadow-sm transition duration-500 group-hover:-rotate-6 ${ICON_BG[i]}`}>
+                  <PillarIcon name={p.icon} className="h-9 w-9" />
                 </span>
+                <p className="mt-7 text-sm font-medium text-terra-700">{p.kicker}</p>
+                <h3 className="mt-1 text-3xl text-salvia-900">{p.title}</h3>
+                <p className="mt-3 max-w-md flex-1 leading-relaxed text-tinta/70">{p.summary}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-salvia-900">
+                  Conhecer
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-white transition duration-500 group-hover:translate-x-1 group-hover:bg-terra-500 group-hover:text-white">
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </span>
+                <PillarIcon name={p.icon} className="pointer-events-none absolute -bottom-8 -right-8 h-44 w-44 text-white/60 transition duration-700 group-hover:scale-110" />
               </Link>
             ))}
-          </div>
-        </section>
-
-        <section className="container-x py-12">
-          <QuoteBand quote={quotes[0]} dark />
-        </section>
-
-        {/* SOBRE */}
-        <section id="sobre" className="container-x grid gap-10 py-12 md:grid-cols-2">
-          <div>
-            <p className="eyebrow">Sobre a médica</p>
-            <h2 className="mt-3 text-3xl text-salvia-900 sm:text-4xl">{site.name}</h2>
-            <p className="mt-2 text-sm text-salvia-700">Médica — {site.crm}</p>
-          </div>
-          <div className="space-y-4 text-salvia-900/80">
-            <p>
-              Médica com atuação em Medicina Integrativa e Canabinoide, dedicada à otimização da saúde, à longevidade e à
-              qualidade de vida. Seu trabalho parte de uma escuta atenta da história de cada paciente para construir um plano
-              que integra ciência, natureza e hábitos.
-            </p>
-            <p>
-              Alimentação, sono, movimento, emoções e conexão com a natureza fazem parte do tratamento — junto com a
-              medicina baseada em evidências.
-            </p>
-            {/* TODO: inserir formação, pós-graduações concluídas e instituições (permitido pela Res. CFM 2.336/2023) */}
-          </div>
-        </section>
-
-        {/* JORNADA */}
-        <section className="bg-salvia-50 py-16">
-          <div className="container-x">
-            <p className="eyebrow">Como funciona</p>
-            <h2 className="mt-3 text-3xl text-salvia-900 sm:text-4xl">Sua jornada de cuidado</h2>
-            <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {journey.map((s, i) => (
-                <li key={s.title} className="card bg-white">
-                  <span className="font-serif text-4xl text-terra-500">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-3 text-xl text-salvia-900">{s.title}</h3>
-                  <p className="mt-1 text-sm text-salvia-900/75">{s.body}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-10 text-center">
-              <Link href="/cadastro" className="btn-terra px-6 py-3 text-base">Fazer meu cadastro <ArrowRight className="h-4 w-4" /></Link>
-            </div>
           </div>
         </section>
 
         {/* FRASES */}
-        <section className="container-x py-16">
-          <p className="eyebrow">Inspirações</p>
-          <h2 className="mt-3 text-3xl text-salvia-900 sm:text-4xl">Sabedoria que atravessa os séculos</h2>
-          <div className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
-            {[quotes[2], quotes[5], quotes[4], quotes[7], quotes[6], quotes[1]].map((q) => (
-              <figure key={q.text} className="card mb-5 break-inside-avoid bg-white">
-                <blockquote className="font-serif text-xl leading-snug text-salvia-900">“{q.text}”</blockquote>
-                <figcaption className="mt-3 text-xs text-salvia-700">— {q.author}</figcaption>
-              </figure>
-            ))}
+        <section className="container-x py-12">
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-ceu-100 via-creme to-salvia-100 px-6 py-16 sm:px-16 sm:py-20">
+            <QuoteRotator quotes={[quotes[0], quotes[1], quotes[3], quotes[4], quotes[6], quotes[8]]} />
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="container-x grid gap-10 py-12 md:grid-cols-[1fr_1.4fr]">
-          <div>
-            <p className="eyebrow">Dúvidas frequentes</p>
-            <h2 className="mt-3 text-3xl text-salvia-900 sm:text-4xl">Perguntas comuns</h2>
+        {/* SOBRE */}
+        <section id="sobre" className="container-x grid items-center gap-12 py-20 md:grid-cols-[1fr_1.2fr]">
+          <div className="relative mx-auto w-full max-w-sm">
+            {/* Substituir pelo retrato autorizado da doutora (public/bianca.jpg) */}
+            <div className="aspect-[4/5] animate-morph bg-gradient-to-br from-ceu-200 via-salvia-100 to-terra-300/70 p-2">
+              <div className="grid h-full w-full animate-morph place-items-center bg-white/40 backdrop-blur-sm [animation-delay:-5s]">
+                <div className="text-center">
+                  <LogoMark className="mx-auto h-20 w-20" />
+                  <p className="mt-4 font-serif text-2xl text-salvia-900">Dra. Bianca</p>
+                </div>
+              </div>
+            </div>
+            <div className="absolute -bottom-5 -right-3 max-w-[220px] rounded-2xl bg-white p-4 text-sm shadow-[0_18px_40px_-20px_rgba(28,54,64,.45)]">
+              <p className="font-serif leading-snug text-salvia-900">“{quotes[8].text}”</p>
+            </div>
           </div>
-          <div className="divide-y divide-areia">
+          <div>
+            <h2 className="text-4xl text-salvia-900 sm:text-5xl">{site.name}</h2>
+            <p className="mt-2 text-sm font-medium text-terra-700">Médica · {site.crm}</p>
+            <div className="mt-6 space-y-4 text-lg leading-relaxed text-tinta/75">
+              <p>
+                Atuação em Medicina Integrativa e Canabinoide, com foco em otimização da saúde, longevidade e qualidade de vida. O
+                cuidado começa por uma escuta atenta da sua história.
+              </p>
+              <p>Alimentação, sono, movimento, emoções e contato com a natureza fazem parte do tratamento — junto com a medicina baseada em evidências.</p>
+              {/* TODO: formação e pós-graduações concluídas (permitido pela Res. CFM 2.336/2023) */}
+            </div>
+          </div>
+        </section>
+
+        {/* JORNADA */}
+        <section className="py-16">
+          <div className="container-x">
+            <h2 className="text-4xl text-salvia-900 sm:text-5xl">Como funciona</h2>
+            <InView className="relative mt-14">
+              <svg viewBox="0 0 1000 72" preserveAspectRatio="none" className="absolute left-0 top-0 hidden h-[72px] w-full md:block" aria-hidden>
+                <path
+                  className="journey-path"
+                  d="M0 36 C 50 12, 90 12, 125 36 S 250 62, 375 36 S 500 10, 625 36 S 750 62, 875 36 S 960 18, 1000 30"
+                  fill="none"
+                  stroke="#B9774F"
+                  strokeOpacity=".55"
+                  strokeWidth="2"
+                  strokeDasharray="6 8"
+                />
+              </svg>
+              <ol className="relative grid gap-10 md:grid-cols-4 md:gap-6">
+                {STEPS.map((s, i) => (
+                  <li key={s.title} className="journey-node text-center" style={{ transitionDelay: `${0.4 + i * 0.35}s` }}>
+                    <span className="relative mx-auto grid h-[72px] w-[72px] place-items-center rounded-full bg-white text-salvia-700 shadow-[0_12px_30px_-14px_rgba(28,54,64,.4)] ring-8 ring-creme">
+                      <s.icon className="h-7 w-7" strokeWidth={1.6} />
+                      <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-terra-500 text-xs font-semibold text-white">{i + 1}</span>
+                    </span>
+                    <h3 className="mt-5 text-2xl text-salvia-900">{s.title}</h3>
+                    <p className="mx-auto mt-2 max-w-[240px] text-tinta/70">{s.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </InView>
+            <div className="mt-14 text-center">
+              <Link href="/cadastro" className="btn-terra px-7 py-3.5 text-base">Começar agora</Link>
+            </div>
+          </div>
+        </section>
+
+        {/* DÚVIDAS */}
+        <section className="container-x grid gap-10 py-16 md:grid-cols-[1fr_1.4fr]">
+          <h2 className="text-4xl text-salvia-900 sm:text-5xl">Dúvidas frequentes</h2>
+          <div className="space-y-3">
             {faq.map((f) => (
-              <details key={f.q} className="group py-4">
-                <summary className="cursor-pointer list-none font-medium text-salvia-900">
-                  <span className="mr-2 text-terra-500 group-open:hidden">+</span>
-                  <span className="mr-2 hidden text-terra-500 group-open:inline">−</span>
+              <details key={f.q} className="group rounded-3xl border border-areia bg-white/70 px-6 py-5 transition open:bg-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-salvia-900">
                   {f.q}
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ceu-100 text-salvia-900 transition duration-300 group-open:rotate-45 group-open:bg-terra-500 group-open:text-white">+</span>
                 </summary>
-                <p className="mt-2 pl-5 text-salvia-900/75">{f.a}</p>
+                <p className="mt-3 leading-relaxed text-tinta/70">{f.a}</p>
               </details>
             ))}
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="container-x pt-8">
-          <div className="rounded-3xl bg-terra-500 px-8 py-12 text-white sm:px-14">
-            <h2 className="text-3xl sm:text-4xl">Pronta(o) para dar o primeiro passo?</h2>
-            <p className="mt-3 max-w-xl text-white/85">Faça seu cadastro e solicite sua consulta. A equipe retorna para confirmar o melhor horário.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/cadastro" className="btn bg-white px-6 py-3 text-base text-terra-700 hover:bg-creme">Quero me cadastrar</Link>
-              <a href={whatsappLink()} target="_blank" rel="noopener" className="btn border border-white/60 px-6 py-3 text-base hover:bg-white/10">
-                <MessageCircle className="h-4 w-4" /> WhatsApp
-              </a>
+        {/* CHAMADA FINAL */}
+        <section className="container-x pt-10">
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-salvia-900 px-8 py-14 text-center sm:px-16">
+            <Aurora className="opacity-40" />
+            <div className="relative">
+              <h2 className="mx-auto max-w-2xl text-4xl text-white sm:text-5xl">O primeiro passo é uma boa conversa.</h2>
+              <p className="mx-auto mt-4 max-w-xl text-lg text-ceu-100/85">Faça seu cadastro e escolha o melhor período. A equipe confirma o horário pelo WhatsApp.</p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Link href="/cadastro" className="btn-terra px-7 py-3.5 text-base">Agendar consulta</Link>
+                <a href={whatsappLink()} target="_blank" rel="noopener" className="btn border border-white/30 px-7 py-3.5 text-base text-white hover:bg-white/10">
+                  <MessageCircle className="h-4 w-4" /> WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -166,8 +195,8 @@ export default function Home() {
         href={whatsappLink()}
         target="_blank"
         rel="noopener"
-        aria-label="Falar no WhatsApp"
-        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105"
+        aria-label="Conversar no WhatsApp"
+        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-salvia-500 text-white shadow-[0_14px_30px_-10px_rgba(63,111,94,.8)] transition hover:scale-105 hover:bg-salvia-700"
       >
         <MessageCircle className="h-6 w-6" />
       </a>
