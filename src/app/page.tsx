@@ -1,4 +1,6 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import retrato from '../../public/dra-bianca-bragaglia.jpg'
 import { Activity, ArrowRight, CalendarHeart, MessageCircle, MessagesSquare, ShieldCheck, Sprout, Video } from 'lucide-react'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
@@ -95,14 +97,15 @@ export default function Home() {
         {/* SOBRE */}
         <section id="sobre" className="container-x grid items-center gap-12 py-20 md:grid-cols-[1fr_1.2fr]">
           <div className="relative mx-auto w-full max-w-sm">
-            {/* Substituir pelo retrato autorizado da doutora (public/bianca.jpg) */}
-            <div className="aspect-[4/5] animate-morph bg-gradient-to-br from-ceu-200 via-salvia-100 to-terra-300/70 p-2">
-              <div className="grid h-full w-full animate-morph place-items-center bg-white/40 backdrop-blur-sm [animation-delay:-5s]">
-                <div className="text-center">
-                  <LogoMark className="mx-auto h-20 w-20" />
-                  <p className="mt-4 font-serif text-2xl text-salvia-900">Dra. Bianca</p>
-                </div>
-              </div>
+            <div className="absolute -inset-3 animate-morph bg-gradient-to-br from-ceu-200 via-salvia-100 to-terra-300/70 [animation-delay:-4s]" aria-hidden />
+            <div className="relative aspect-[4/5] animate-morph overflow-hidden bg-ceu-100">
+              <Image
+                src={retrato}
+                alt="Dra. Bianca Bragaglia, médica de Medicina Integrativa e Canabinoide, sorrindo, de jaleco branco"
+                placeholder="blur"
+                sizes="(min-width: 768px) 384px, 90vw"
+                className="h-full w-full object-cover"
+              />
             </div>
             <div className="absolute -bottom-5 -right-3 max-w-[220px] rounded-2xl bg-white p-4 text-sm shadow-[0_18px_40px_-20px_rgba(28,54,64,.45)]">
               <p className="font-serif leading-snug text-salvia-900">“{quotes[8].text}”</p>

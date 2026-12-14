@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.bioShort,
-  openGraph: { title: site.title, description: site.bioShort, locale: 'pt_BR', type: 'website' },
+  openGraph: { title: site.title, description: site.bioShort, locale: 'pt_BR', type: 'website', images: [{ url: '/dra-bianca-bragaglia.jpg', width: 1200, height: 1500, alt: site.name }] },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
