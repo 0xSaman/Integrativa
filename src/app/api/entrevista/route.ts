@@ -1,8 +1,8 @@
 import { firstNameOf } from '@/lib/format'
-import Anthropic from '@anthropic-ai/sdk'
 import { NextResponse } from 'next/server'
 import { getSessionProfile } from '@/lib/supabase/server'
-import { DAILY_LIMIT, MODEL, greeting, systemPrompt, tools } from '@/lib/ai/anamnese-agent'
+import { DAILY_LIMIT, greeting, systemPrompt, tools } from '@/lib/ai/anamnese-agent'
+import { aiConfig, runAgentTurn, type ChatMessage } from '@/lib/ai/llm'
 import { cleanRecord, diffRecord, legacyMirror, type HealthRecord } from '@/lib/health'
 import type { InterviewMessage } from '@/lib/types'
 
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
   // ---- mensagem do paciente ----
   const text = (body.message ?? '').trim().slice(0, 3000)
   if (!text) return NextResponse.json({ error: 'Mensagem vazia.' }, { status: 400 })
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!aiConfig().apiKey) {
     return NextResponse.json({ error: 'A entrevista com IA ainda não foi ativada. Use o formulário da ficha de saúde.' }, { status: 503 })
   }
 
@@ -70,81 +70,67 @@ export async function POST(req: Request) {
     .limit(40)
   const history = ((hist ?? []) as Pick<InterviewMessage, 'role' | 'content'>[]).reverse()
 
-  // a API exige começar com "user" e alternar papéis
-  const messages: Anthropic.MessageParam[] = []
+  // as APIs exigem começar com "user" e alternar papéis
+  const messages: ChatMessage[] = []
   for (const m of history) {
     const prev = messages[messages.length - 1]
     if (prev && prev.role === m.role) prev.content = `${prev.content}\n\n${m.content}`
     else messages.push({ role: m.role, content: m.content })
   }
-  if (messages[0]?.role === 'assistant') messages.unshift({ role: 'user', content: 'Olá, quero fazer minha entrevista de saúde.' })
+  if (messages[0]?.role === 'assistant') messages.unshift({ role: 'user', content: 'Olá, quero começar a conversa.' })
 
   let record: HealthRecord = { ...(profile.health_record ?? {}) }
   let concluded = !!profile.interview_completed_at
   let updated = false
-  let reply = ''
-  const client = new Anthropic()
 
-  try {
-    for (let step = 0; step < 4; step++) {
-      const res = await client.messages.create({
-        model: MODEL,
-        max_tokens: 1200,
-        system: systemPrompt(profile, record, concluded),
-        tools,
-        messages,
-      })
-      const textOut = res.content.filter((b): b is Anthropic.TextBlock => b.type === 'text').map((b) => b.text).join('\n').trim()
-      const toolUses = res.content.filter((b): b is Anthropic.ToolUseBlock => b.type === 'tool_use')
-      if (textOut) reply = textOut
-      if (res.stop_reason !== 'tool_use' || toolUses.length === 0) break
-
-      messages.push({ role: 'assistant', content: res.content })
-      const results: Anthropic.ToolResultBlockParam[] = []
-      for (const tu of toolUses) {
-        if (tu.name === 'concluir_entrevista') {
-          const input = (tu.input ?? {}) as { resumo?: string; pontos_de_atencao?: string; perguntas_em_aberto?: string }
-          if (!concluded) {
-            concluded = true
-            updated = true
-            await supabase.from('profiles').update({ interview_completed_at: new Date().toISOString() }).eq('id', user.id)
-            const changes: Record<string, string> = {}
-            if (input.resumo) changes.resumo = input.resumo
-            if (input.pontos_de_atencao) changes.pontos_de_atencao = input.pontos_de_atencao
-            if (input.perguntas_em_aberto) changes.perguntas_em_aberto = input.perguntas_em_aberto
-            await supabase.from('health_entries').insert({
-              patient_id: user.id,
-              source: 'ia',
-              summary: 'Entrevista "Conte-me sobre Você" concluída — resumo para a médica.',
-              changes,
-            })
-          }
-          results.push({ type: 'tool_result', tool_use_id: tu.id, content: 'Entrevista concluída e resumo enviado à médica.' })
-          continue
-        }
-        const input = (tu.input ?? {}) as { campos?: Record<string, unknown>; resumo?: string }
-        const next = { ...record, ...cleanRecord(input.campos ?? {}) }
-        const changes = diffRecord(record, next)
-        if (Object.keys(changes).length) {
-          record = next
-          updated = true
-          await supabase
-            .from('profiles')
-            .update({ health_record: record, ...legacyMirror(record) })
-            .eq('id', user.id)
-          await supabase.from('health_entries').insert({
-            patient_id: user.id,
-            source: 'ia',
-            summary: input.resumo || 'Ficha atualizada pela conversa.',
-            changes,
-          })
-        }
-        results.push({ type: 'tool_result', tool_use_id: tu.id, content: 'Ficha atualizada.' })
+  const onTool = async (name: string, raw: Record<string, unknown>): Promise<string> => {
+    if (name === 'concluir_entrevista') {
+      const input = raw as { resumo?: string; pontos_de_atencao?: string; perguntas_em_aberto?: string }
+      if (!concluded) {
+        concluded = true
+        updated = true
+        await supabase.from('profiles').update({ interview_completed_at: new Date().toISOString() }).eq('id', user.id)
+        const changes: Record<string, string> = {}
+        if (input.resumo) changes.resumo = String(input.resumo)
+        if (input.pontos_de_atencao) changes.pontos_de_atencao = String(input.pontos_de_atencao)
+        if (input.perguntas_em_aberto) changes.perguntas_em_aberto = String(input.perguntas_em_aberto)
+        await supabase.from('health_entries').insert({
+          patient_id: user.id,
+          source: 'ia',
+          summary: 'Entrevista "Conte-me sobre Você" concluída — resumo para a médica.',
+          changes,
+        })
       }
-      messages.push({ role: 'user', content: results })
+      return 'Entrevista concluída e resumo enviado à médica.'
     }
+    if (name !== 'atualizar_ficha') return 'Ferramenta desconhecida.'
+    const input = raw as { campos?: Record<string, unknown>; resumo?: string }
+    const next = { ...record, ...cleanRecord((input.campos ?? {}) as Record<string, unknown>) }
+    const changes = diffRecord(record, next)
+    if (Object.keys(changes).length) {
+      record = next
+      updated = true
+      await supabase.from('profiles').update({ health_record: record, ...legacyMirror(record) }).eq('id', user.id)
+      await supabase.from('health_entries').insert({
+        patient_id: user.id,
+        source: 'ia',
+        summary: (typeof input.resumo === 'string' && input.resumo) || 'Ficha atualizada pela conversa.',
+        changes,
+      })
+    }
+    return 'Ficha atualizada.'
+  }
+
+  let reply = ''
+  try {
+    reply = await runAgentTurn({
+      system: () => systemPrompt(profile, record, concluded),
+      history: messages,
+      tools,
+      onTool,
+    })
   } catch (e) {
-    console.error('entrevista IA', e)
+    console.error('entrevista IA', aiConfig().provider, e)
     return NextResponse.json({ error: 'A assistente está indisponível no momento. Tente novamente em instantes.' }, { status: 502 })
   }
 

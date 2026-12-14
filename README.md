@@ -21,7 +21,7 @@ Portal de Medicina Integrativa e Canabinoide: site público, cadastro de pacient
    - Authentication → URL Configuration: *Site URL* = domínio final; *Redirect URLs* = `https://SEU-DOMINIO/auth/callback` (e `http://localhost:3000/auth/callback` para testes).
    - Authentication → Email templates: traduza para português (opcional).
 2. **Vercel** → importe o repositório e defina as variáveis de `.env.example`:
-   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` e, para a entrevista com IA, `ANTHROPIC_API_KEY` (marcar como *Sensitive*).
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` e a IA da conversa: **testes** `AI_PROVIDER=gemini` + `GEMINI_API_KEY` (grátis, só dados fictícios); **produção** `AI_PROVIDER=anthropic` + `ANTHROPIC_API_KEY`. Chaves sempre como *Sensitive*. A troca é feita só nas variáveis (`src/lib/ai/llm.ts`).
 3. **Conta da doutora / equipe (sem e-mail)** → Supabase → Authentication → Users → *Add user → Create new user* com
    `usuario@integrativa.local` e *Auto confirm user* marcado. No login do site basta digitar `usuario` e a senha.
    Depois, no SQL Editor:

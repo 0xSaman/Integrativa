@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getSessionProfile } from '@/lib/supabase/server'
 import { InterviewChat } from '@/components/InterviewChat'
+import { aiConfig } from '@/lib/ai/llm'
 
 export const metadata = { title: 'Conte-me sobre Você' }
 
@@ -15,6 +16,12 @@ export default async function Entrevista() {
         Uma conversa com a assistente da doutora, especialista em entender a sua história de saúde. O que você contar vira a sua
         ficha — e você pode voltar aqui sempre que lembrar de algo novo.
       </p>
+      {aiConfig().testMode && (
+        <p className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <strong>Ambiente de testes:</strong> esta conversa usa um modelo de IA gratuito. Use apenas dados fictícios — não
+          informe dados reais de saúde.
+        </p>
+      )}
       <div className="mt-6">
         <InterviewChat hasConsent={!!profile.ai_consent_at} />
       </div>
