@@ -107,9 +107,13 @@ export default function Home() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-5 -right-3 max-w-[220px] rounded-2xl bg-white p-4 text-sm shadow-[0_18px_40px_-20px_rgba(28,54,64,.45)]">
-              <p className="font-serif leading-snug text-salvia-900">“{quotes[8].text}”</p>
-            </div>
+            <figure className="relative mx-4 -mt-16 -rotate-1 rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_24px_50px_-24px_rgba(28,54,64,.5)] backdrop-blur-md sm:absolute sm:-bottom-16 sm:-right-14 sm:mx-0 sm:mt-0 sm:w-[290px] lg:-right-24">
+              <svg viewBox="0 0 48 36" className="h-5 w-7 text-terra-500" aria-hidden>
+                <path fill="currentColor" d="M0 36V22C0 9.6 6.4 2.2 19 0l1.6 5C13.4 7 10.2 11.2 10 17h9v19H0Zm27 0V22C27 9.6 33.4 2.2 46 0l1.6 5c-7.2 2-10.4 6.2-10.6 12h9v19H27Z" />
+              </svg>
+              <blockquote className="mt-3 font-serif text-[17px] leading-snug text-salvia-900">{quotes[8].text}</blockquote>
+              <figcaption className="mt-2 text-right font-script text-[34px] leading-none text-terra-700">Dra. Bianca Bragaglia</figcaption>
+            </figure>
           </div>
           <div>
             <h2 className="text-4xl text-salvia-900 sm:text-5xl">{site.name}</h2>

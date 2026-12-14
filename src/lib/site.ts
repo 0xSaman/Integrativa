@@ -31,7 +31,10 @@ export const quotes: Quote[] = [
   { text: 'Curar às vezes, aliviar frequentemente, confortar sempre.', author: 'Aforismo da tradição médica' },
   { text: 'O melhor de todos os remédios é o repouso e o jejum.', author: 'Atribuída a Benjamin Franklin' },
   { text: 'Primeiro, não causar dano.', author: 'Primum non nocere' },
-  { text: 'Com o que você tem alimentado seu corpo e seus pensamentos?', author: 'Dra. Bianca Bragaglia' },
+  {
+    text: 'Não importa quantas metas você tem: se a sua saúde não for a sua prioridade, nenhuma delas se sustenta por muito tempo.',
+    author: 'Dra. Bianca Bragaglia',
+  },
 ]
 
 export type Pillar = {

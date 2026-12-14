@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import '@fontsource/young-serif'
 import '@fontsource-variable/figtree'
+import '@fontsource/allison'
 import './globals.css'
 import { site } from '@/lib/site'
 

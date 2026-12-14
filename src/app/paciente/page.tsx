@@ -101,7 +101,7 @@ export default async function PacienteHome({ searchParams }: { searchParams: Pro
         <div>
           <p className="eyebrow">Minha jornada</p>
           <h1 className="mt-2 text-3xl text-salvia-900">Olá, {firstName}!</h1>
-          <p className="mt-1 max-w-xl text-salvia-900/70">“{quotes[8].text}”</p>
+          <p className="mt-1 max-w-xl text-salvia-900/70">{quotes[8].text}</p>
         </div>
         <div className="w-full max-w-md">
           <StageTrack stage={profile.stage} />
