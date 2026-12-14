@@ -86,7 +86,7 @@ async function runAnthropic(cfg: Cfg, { system, history, tools, onTool, maxSteps
 }
 
 async function runOpenAI(cfg: Cfg, { system, history, tools, onTool, maxSteps = 4 }: Opts) {
-  const client = new OpenAI({ apiKey: cfg.apiKey, baseURL: cfg.baseURL })
+  const client = new OpenAI({ apiKey: cfg.apiKey, baseURL: cfg.baseURL, timeout: 25000, maxRetries: 1 })
   const oaTools = tools.map((t) => ({
     type: 'function' as const,
     function: { name: t.name, description: t.description, parameters: t.input_schema },
@@ -97,9 +97,11 @@ async function runOpenAI(cfg: Cfg, { system, history, tools, onTool, maxSteps = 
   for (let step = 0; step < maxSteps; step++) {
     const res = await client.chat.completions.create({
       model: cfg.model,
-      max_tokens: 1200,
+      max_tokens: 1500,
       messages: [{ role: 'system', content: system() }, ...convo],
       tools: oaTools,
+      // conversa de acolhimento não precisa de raciocínio longo: respostas mais rápidas
+      ...(cfg.provider === 'gemini' ? { reasoning_effort: 'low' as const } : {}),
     })
     const msg = res.choices[0]?.message
     if (!msg) break
