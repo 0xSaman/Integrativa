@@ -86,7 +86,7 @@ async function runAnthropic(cfg: Cfg, { system, history, tools, onTool, maxSteps
 }
 
 async function runOpenAI(cfg: Cfg, { system, history, tools, onTool, maxSteps = 4 }: Opts) {
-  const client = new OpenAI({ apiKey: cfg.apiKey, baseURL: cfg.baseURL, timeout: 25000, maxRetries: 1 })
+  const client = new OpenAI({ apiKey: cfg.apiKey, baseURL: cfg.baseURL, timeout: 50000, maxRetries: 0 })
   const oaTools = tools.map((t) => ({
     type: 'function' as const,
     function: { name: t.name, description: t.description, parameters: t.input_schema },
