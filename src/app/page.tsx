@@ -8,6 +8,8 @@ import { QuoteRotator } from '@/components/QuoteRotator'
 import { InView } from '@/components/InView'
 import { Aurora, HeroOrbit, LogoMark, PillarIcon } from '@/components/Icons'
 import { faq, pillars, quotes, site, whatsappLink } from '@/lib/site'
+import { instagramQuotes } from '@/lib/instagram-quotes'
+import { InstagramQuotes } from '@/components/InstagramQuotes'
 
 const TILE = [
   'bg-ceu-100/70 hover:bg-ceu-100',
@@ -69,13 +71,10 @@ export default function Home() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <figure className="relative mx-6 -mt-12 animate-rise -rotate-1 rounded-3xl border border-white/70 bg-white/90 p-4 shadow-[0_20px_44px_-24px_rgba(28,54,64,.5)] backdrop-blur-md [animation-delay:.7s] sm:absolute sm:-bottom-10 sm:-right-10 sm:mx-0 sm:mt-0 sm:w-[230px] lg:-right-16">
-                <svg viewBox="0 0 48 36" className="h-3.5 w-5 text-terra-500" aria-hidden>
-                  <path fill="currentColor" d="M0 36V22C0 9.6 6.4 2.2 19 0l1.6 5C13.4 7 10.2 11.2 10 17h9v19H0Zm27 0V22C27 9.6 33.4 2.2 46 0l1.6 5c-7.2 2-10.4 6.2-10.6 12h9v19H27Z" />
-                </svg>
-                <blockquote className="mt-2 font-serif text-[14px] leading-snug text-salvia-900">{quotes[8].text}</blockquote>
-                <figcaption className="mt-1 text-right font-script text-[26px] leading-none text-terra-700">Dra. Bianca Bragaglia</figcaption>
-              </figure>
+              <InstagramQuotes
+                quotes={instagramQuotes}
+                className="relative z-10 mx-4 -mt-14 animate-rise [animation-delay:.7s] sm:ml-auto sm:mr-[-2.5rem] sm:w-[300px] lg:mr-[-4rem]"
+              />
             </div>
           </div>
         </section>
