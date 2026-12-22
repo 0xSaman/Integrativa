@@ -60,9 +60,7 @@ export function InstagramQuotes({ quotes, interval = 8000, className = '' }: { q
             <InstagramIcon className="h-3.5 w-3.5" />
           </a>
         </div>
-        <span className="whitespace-nowrap text-right font-script text-[22px] leading-none text-terra-700">
-          {q.author ?? 'Dra. Bianca Bragaglia'}
-        </span>
+        {q.author && <span className="text-right text-[11px] text-tinta/55">{q.author}</span>}
       </figcaption>
     </figure>
   )

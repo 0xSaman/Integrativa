@@ -36,7 +36,10 @@ export default function Home() {
           <Aurora />
           <div className="container-x relative grid items-center gap-14 md:grid-cols-[1.15fr_1fr] lg:gap-20">
             <div>
-              <p className="animate-rise text-sm font-medium text-terra-700">{site.name} · Médica · {site.crm}</p>
+              <div className="animate-rise">
+                <p className="font-script text-[44px] leading-none text-terra-700 sm:text-[52px]">{site.name}</p>
+                <p className="mt-1 text-sm font-medium text-tinta/60">Médica · {site.crm}</p>
+              </div>
               <h1 className="mt-5 animate-rise text-[42px] leading-[1.05] text-salvia-900 [animation-delay:.1s] sm:text-6xl lg:text-[68px]">
                 Cuidar da pessoa inteira, não apenas do sintoma.
               </h1>
