@@ -30,7 +30,7 @@ export function Header() {
         }`}
       >
         <Link href="/" className="flex items-center gap-2.5 rounded-full pr-2">
-          <LogoMark className="h-9 w-9 shrink-0" />
+          <LogoMark className="h-11 w-11 shrink-0 bg-white" />
           <span className="leading-tight">
             <span className="block font-serif text-[17px] text-salvia-900">{site.name}</span>
             <span className="hidden text-[11px] text-tinta/60 sm:block lg:hidden 2xl:block">{site.tagline}</span>

@@ -10,8 +10,8 @@ export function Footer() {
       <div aria-hidden className="absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-salvia-500/20 blur-3xl" />
       <div className="container-x relative grid gap-10 py-16 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3">
-            <LogoMark className="h-11 w-11" />
+          <div className="flex items-center gap-4">
+            <LogoMark full className="h-24 w-24 shrink-0" />
             <p className="font-serif text-2xl text-white">{site.name}</p>
           </div>
           <p className="mt-3 text-sm text-ceu-200">Médica · {site.crm}{site.rqe ? ` · RQE ${site.rqe}` : ''}</p>

@@ -60,19 +60,19 @@ export function PillarIcon({ name, className }: { name: Pillar['icon']; classNam
   }
 }
 
-export function LogoMark({ className }: { className?: string }) {
+/** Logo da Dra. Bianca: emblema (só a planta) para tamanhos pequenos, selo completo para tamanhos grandes */
+export function LogoMark({ className, full = false }: { className?: string; full?: boolean }) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="lm" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#9FCBDD" />
-          <stop offset=".55" stopColor="#A9CDB8" />
-          <stop offset="1" stopColor="#E7BFA6" />
-        </linearGradient>
-      </defs>
-      <circle cx="20" cy="20" r="19" fill="url(#lm)" />
-      <path d="M20 30V18M20 20c0-5-3-8-8-8 0 5 3 8 8 8ZM20 18c0-4.4 2.8-7 7.6-7 0 4.4-3 7-7.6 7Z" fill="none" stroke="#1F3D38" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={full ? '/brand/logo-dra-bianca.png' : '/brand/emblema.png'}
+      alt={full ? 'Logo Dra. Bianca Bragaglia — Medicina Integrativa' : ''}
+      aria-hidden={full ? undefined : true}
+      width={full ? 640 : 256}
+      height={full ? 640 : 256}
+      decoding="async"
+      className={`rounded-full ${full ? '' : 'ring-1 ring-salvia-500/30'} ${className ?? ''}`}
+    />
   )
 }
 
@@ -109,11 +109,7 @@ export function HeroOrbit() {
         <div className="absolute -left-1/4 top-0 h-3/4 w-3/4 animate-aurora rounded-full bg-ceu-300/60 blur-2xl" />
         <div className="absolute -bottom-1/4 right-0 h-3/4 w-3/4 animate-aurora rounded-full bg-terra-300/70 blur-2xl [animation-delay:-9s]" />
         <div className="absolute inset-0 grid place-items-center">
-          <div className="animate-breathe text-center">
-            <LogoMark className="mx-auto h-14 w-14 drop-shadow-sm" />
-            <p className="mt-3 font-serif text-xl text-salvia-900">corpo, mente</p>
-            <p className="font-serif text-xl text-salvia-900">e natureza</p>
-          </div>
+          <LogoMark full className="h-[78%] w-[78%] animate-breathe shadow-[0_10px_30px_-12px_rgba(28,54,64,.35)]" />
         </div>
       </div>
       {/* anel */}

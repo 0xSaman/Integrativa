@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { LogOut } from 'lucide-react'
 import { site } from '@/lib/site'
+import { LogoMark } from './Icons'
 
 export function AppShell({
   name,
@@ -18,7 +19,7 @@ export function AppShell({
       <header className="border-b border-areia bg-white/70 backdrop-blur">
         <div className="container-x flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-6">
-            <Link href="/" className="font-serif text-lg text-salvia-900">{site.name}</Link>
+            <Link href="/" className="flex items-center gap-2 font-serif text-lg text-salvia-900"><LogoMark className="h-9 w-9 bg-white" /> {site.name}</Link>
             {badge && <span className="chip hidden bg-salvia-100 text-salvia-700 sm:inline-flex">{badge}</span>}
             <nav className="hidden gap-5 text-sm text-salvia-900 md:flex">
               {links.map((l) => <Link key={l.href} href={l.href} className="hover:text-terra-700">{l.label}</Link>)}

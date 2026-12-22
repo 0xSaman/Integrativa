@@ -34,9 +34,7 @@ export default function Home() {
           <Aurora />
           <div className="container-x relative grid items-center gap-14 md:grid-cols-[1.15fr_1fr] lg:gap-20">
             <div>
-              <p className="flex animate-rise items-center gap-2 text-sm font-medium text-terra-700">
-                <LogoMark className="h-6 w-6" /> {site.name} · Médica · {site.crm}
-              </p>
+              <p className="animate-rise text-sm font-medium text-terra-700">{site.name} · Médica · {site.crm}</p>
               <h1 className="mt-5 animate-rise text-[42px] leading-[1.05] text-salvia-900 [animation-delay:.1s] sm:text-6xl lg:text-[68px]">
                 Cuidar da pessoa inteira, não apenas do sintoma.
               </h1>
@@ -60,6 +58,7 @@ export default function Home() {
 
             <div className="relative mx-auto w-full max-w-[400px] animate-pop [animation-delay:.15s]">
               <div className="absolute -inset-3 animate-morph bg-gradient-to-br from-ceu-200 via-salvia-100 to-terra-300/70 [animation-delay:-4s]" aria-hidden />
+              <LogoMark full className="absolute -left-2 -top-6 z-10 h-24 w-24 animate-pop shadow-[0_14px_30px_-14px_rgba(28,54,64,.55)] [animation-delay:.5s] sm:-left-10 sm:-top-8 sm:h-32 sm:w-32" />
               <div className="relative aspect-[4/5] animate-morph overflow-hidden bg-ceu-100">
                 <Image
                   src={retrato}

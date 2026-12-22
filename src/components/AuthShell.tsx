@@ -10,6 +10,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         <Link href="/" className="relative flex items-center gap-3 font-serif text-xl">
           <LogoMark className="h-10 w-10" /> {site.name}
         </Link>
+        <LogoMark full className="relative mx-auto h-44 w-44 animate-pop" />
         <div className="relative flex justify-center gap-4">
           {pillars.map((p, i) => (
             <span key={p.slug} className="grid h-16 w-16 animate-pop place-items-center rounded-full bg-white/10 text-terra-300 ring-1 ring-white/20" style={{ animationDelay: `${0.2 + i * 0.12}s` }}>

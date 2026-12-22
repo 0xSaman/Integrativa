@@ -22,6 +22,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     telephone: `+${site.whatsapp}`,
     url: site.url,
     sameAs: [site.instagram],
+    logo: `${site.url}/brand/logo-dra-bianca.png`,
+    image: `${site.url}/dra-bianca-bragaglia.jpg`,
   }
   return (
     <html lang="pt-BR">
