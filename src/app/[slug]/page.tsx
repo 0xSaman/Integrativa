@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { AlertTriangle, ArrowRight, Check, MessageCircle } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Check, Globe, Handshake, MessageCircle } from 'lucide-react'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { QuoteBand } from '@/components/QuoteBand'
-import { Aurora, PillarIcon } from '@/components/Icons'
+import { Aurora, InstagramIcon, PillarIcon } from '@/components/Icons'
 import { pillars, whatsappLink } from '@/lib/site'
 
 export const dynamicParams = false
@@ -81,6 +81,33 @@ export default async function PillarPage({ params }: { params: Promise<{ slug: s
             </ul>
           </div>
         </section>
+
+        {p.partner && (
+          <section className="container-x pt-14">
+            <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-salvia-100 via-creme to-ceu-100 p-8 sm:p-12">
+              <div className="grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
+                <span className="grid h-20 w-20 place-items-center rounded-3xl bg-white text-salvia-700 shadow-sm">
+                  <Handshake className="h-10 w-10" strokeWidth={1.4} />
+                </span>
+                <div>
+                  <p className="text-sm font-medium text-terra-700">{p.partner.kind}</p>
+                  <h2 className="mt-1 text-3xl text-salvia-900 sm:text-4xl">{p.partner.name}</h2>
+                  <div className="mt-4 max-w-2xl space-y-3 leading-relaxed text-tinta/75">
+                    {p.partner.body.map((t) => <p key={t}>{t}</p>)}
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a href={p.partner.instagram} target="_blank" rel="noopener" className="btn-ghost">
+                      <InstagramIcon className="h-4 w-4 text-terra-500" /> {p.partner.instagramHandle}
+                    </a>
+                    <a href={p.partner.site} target="_blank" rel="noopener" className="btn-ghost">
+                      <Globe className="h-4 w-4 text-terra-500" /> {p.partner.siteLabel}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="container-x grid gap-10 py-14 md:grid-cols-[1fr_1.4fr]">
           <h2 className="text-3xl text-salvia-900">Perguntas sobre {p.title.toLowerCase()}</h2>

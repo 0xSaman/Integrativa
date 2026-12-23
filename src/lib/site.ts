@@ -49,6 +49,7 @@ export type Pillar = {
   forWhom: string[]
   care: string[]
   faq: { q: string; a: string }[]
+  partner?: { name: string; kind: string; body: string[]; site: string; siteLabel: string; instagram: string; instagramHandle: string }
 }
 
 export const pillars: Pillar[] = [
@@ -148,6 +149,18 @@ export const pillars: Pillar[] = [
       'Não é indicado para todos — gestantes, lactantes e algumas condições exigem cautela ou contraindicam o uso.',
       'Este portal não divulga marcas nem comercializa produtos.',
     ],
+    partner: {
+      name: 'Associação Canábica Floriplanta',
+      kind: 'Parceria de acolhimento',
+      body: [
+        'A Dra. Bianca atua em parceria com a Floriplanta, associação sem fins lucrativos de Florianópolis dedicada ao suporte no acesso ao tratamento com cannabis medicinal, com acolhimento humanizado.',
+        'A associação ajuda pacientes e famílias a entender o caminho legal até o tratamento. A indicação, a prescrição e o acompanhamento continuam sendo feitos em consulta médica, e a escolha de onde acessar o tratamento é sempre do paciente.',
+      ],
+      site: 'https://floriplanta.com.br',
+      siteLabel: 'floriplanta.com.br',
+      instagram: 'https://www.instagram.com/flori.planta/',
+      instagramHandle: '@flori.planta',
+    },
     faq: [
       { q: 'CBD dá “barato”?', a: 'O CBD isolado não tem efeito psicoativo relevante. Produtos com THC exigem avaliação e ajuste ainda mais cuidadosos.' },
       { q: 'É legal no Brasil?', a: 'Sim, mediante prescrição médica e uso de produtos regularizados ou autorizados pela Anvisa, conforme as normas vigentes.' },
